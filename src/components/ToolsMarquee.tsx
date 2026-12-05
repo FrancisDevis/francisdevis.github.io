@@ -38,24 +38,28 @@ type Tool = {
 }
 
 export const tools: Tool[] = [
+  // 5 Dec 2026 (his ask): the tools buyers in his three lanes look for come first; the strip scrolls,
+  // so the first logos are the ones a buyer reads. n8n and Gemini: builds v3 and v4. Every logo is a claim.
   { name: 'Notion', iconPath: '/icons/tools/notion.svg', color: '#000000' },
+  { name: 'n8n', iconPath: '/icons/tools/n8n.svg', color: '#EA4B71' },
   { name: 'Make', iconPath: '/icons/tools/make.svg', color: '#6D00CC' },
-  { name: 'Tally', iconPath: '/icons/tools/tally.svg' },
+  { name: 'Google Workspace', iconPath: '/icons/googleworkspace.svg' },
   { name: 'Gmail', iconPath: '/icons/tools/gmail.svg', color: '#EA4335' },
   { name: 'Google Calendar', iconPath: '/icons/tools/googlecalendar.svg', color: '#4285F4' },
-  { name: 'Google Workspace', iconPath: '/icons/googleworkspace.svg' },
+  { name: 'Google Sheets', iconPath: '/icons/tools/googlesheets.svg', color: '#34A853' },
   { name: 'Calendly', iconPath: '/icons/tools/calendly.svg', color: '#006BFF' },
-  { name: 'Canva', iconPath: '/icons/tools/canva.svg' },
-  { name: 'Loom', iconPath: '/icons/tools/loom.svg', color: '#625DF5' },
+  { name: 'Gemini', iconPath: '/icons/tools/googlegemini.svg', color: '#8E75B2' },
+  { name: 'Tally', iconPath: '/icons/tools/tally.svg' },
   { name: 'Fireflies', iconPath: '/icons/ai/fireflies.png' },
-  { name: 'OBS Studio', iconPath: '/icons/tools/obsstudio.svg', color: '#302E31' },
+  { name: 'Loom', iconPath: '/icons/tools/loom.svg', color: '#625DF5' },
+  { name: 'Canva', iconPath: '/icons/tools/canva.svg' },
   { name: 'Excel', iconPath: '/icons/tools/excel.svg' },
   { name: 'PowerPoint', iconPath: '/icons/tools/powerpoint.svg' },
   { name: 'Claude', iconPath: '/icons/tools/claude.svg', color: '#D97757' },
   { name: 'ChatGPT', iconPath: '/icons/openai.svg', color: '#000000' },
-  { name: 'Gemini', iconPath: '/icons/tools/googlegemini.svg', color: '#8E75B2' },
   { name: 'Perplexity', iconPath: '/icons/tools/perplexity.svg', color: '#1FB8CD' },
   { name: 'Grammarly', iconPath: '/icons/tools/grammarly.svg', color: '#027E6F' },
+  { name: 'OBS Studio', iconPath: '/icons/tools/obsstudio.svg', color: '#302E31' },
 ]
 
 export default function ToolsMarquee() {
