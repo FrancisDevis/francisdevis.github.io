@@ -107,7 +107,7 @@ export default function InboxSorterV4Case() {
   return (
     <section className="pgrid cs" aria-labelledby="cs-title">
       <header className="pgrid__head">
-        <Link to="/projects" className="cs__back">
+        <Link to="/projects?lane=auto" className="cs__back">
           <ArrowLeft size={14} weight="bold" aria-hidden="true" />
           All projects
         </Link>

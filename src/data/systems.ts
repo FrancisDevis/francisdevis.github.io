@@ -77,18 +77,6 @@ export const systems: NotionSystem[] = [
     cta: 'Read the case study',
   },
   {
-    id: '12',
-    image: '/systems/12.jpg',
-    kind: 'Lead capture automation',
-    title: 'The form worked. It was quietly creating duplicate leads.',
-    catches: 'Stops a lead who submits twice from becoming two leads, and drafts every reply for a person to send.',
-    // On-site case study page (5 Oct). The Notion version is linked from it.
-    url: '/projects/lead-catcher',
-    tint: '#624CCC',
-    tag: 'Automation',
-    cta: 'Read the case study',
-  },
-  {
     id: '10',
     image: '/systems/10.jpg',
     kind: 'Studio finance',
