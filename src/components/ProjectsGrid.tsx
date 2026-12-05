@@ -25,7 +25,7 @@ const openLive = (f: Funnel) => {
 }
 
 /**
- * Projects: nine live Notion systems and four tested automations, one card each. Every card opens
+ * Projects: nine live Notion systems and three tested automations, one card each. Every card opens
  * the live page on notion.site in a new tab: the proof is the system itself,
  * not a picture of it.
  *
@@ -94,6 +94,13 @@ const NOTION_PROOF = [
 const notion = systems.filter((s) => (s.tag ?? 'Notion system') === 'Notion system')
 const automation = systems.filter((s) => s.tag === 'Automation')
 
+type LaneId = 'ea' | 'notion' | 'auto'
+const LANES: { id: LaneId; label: string }[] = [
+  { id: 'ea', label: 'Executive support' },
+  { id: 'notion', label: 'Notion systems' },
+  { id: 'auto', label: 'Automation' },
+]
+
 /**
  * Projects, in three lanes: executive support (real client work, redacted),
  * the nine live Notion systems, and automation. Notion and automation cards
@@ -107,55 +114,28 @@ export default function ProjectsGrid() {
   const dlg = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState<EaWork | null>(null)
   const box = useRef<HTMLDivElement>(null)
-  /** Scroll the box to a section. Buttons, not #links: the page's smooth-scroll
-   *  hijacks #links and tries to scroll the page, which does not move. */
-  const jump = (id: string) => {
-    const el = document.getElementById(id)
+  /**
+   * 5 Dec 2026 (his ask): one lane at a time, picked from a tab bar pinned at the top of the
+   * Projects box, so a buyer sees only what they came for. The active tab is filled (the "you
+   * are here" marker) and glows once when the page opens, then stays still. The lane lives in
+   * the address (/projects?lane=ea|notion|auto), so the Home buttons and application links
+   * open straight on it. No lane in the address = Executive support (real client work first).
+   */
+  const [params, setParams] = useSearchParams()
+  const fromUrl = params.get('lane')
+  const active: LaneId = fromUrl === 'notion' || fromUrl === 'auto' ? fromUrl : 'ea'
+  const pick = (id: LaneId) => {
+    setParams(id === 'ea' ? {} : { lane: id }, { replace: true })
     const b = box.current
-    if (!el) return
-    if (b && b.scrollHeight > b.clientHeight) {
-      b.scrollTo({ top: b.scrollTop + el.getBoundingClientRect().top - b.getBoundingClientRect().top - 8, behavior: 'smooth' })
-    } else {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    if (b) b.scrollTo({ top: 0 })
+    else window.scrollTo({ top: 0 })
   }
-  /** A Home lane button arrives as /projects?lane=ea|notion|auto: open on that lane. */
-  const [params] = useSearchParams()
-  const lane = params.get('lane')
   useEffect(() => {
-    if (lane !== 'ea' && lane !== 'notion' && lane !== 'auto') return
-    // The barrel above loads late and pushes the lanes down, so one jump can land
-    // short. Jump once, then hold the lane at the top for 4 s unless the visitor scrolls.
-    const id = `lane-${lane}`
-    const t = window.setTimeout(() => jump(id), 350)
-    let stop = false
-    const cancel = () => { stop = true }
-    window.addEventListener('wheel', cancel, { passive: true })
-    window.addEventListener('touchstart', cancel, { passive: true })
-    window.addEventListener('keydown', cancel)
-    const started = Date.now()
-    const iv = window.setInterval(() => {
-      const el = document.getElementById(id)
-      const b = box.current
-      if (stop || !el || Date.now() - started > 4000) return window.clearInterval(iv)
-      if (Date.now() - started < 1300) return
-      if (b && b.scrollHeight > b.clientHeight) {
-        const off = el.getBoundingClientRect().top - b.getBoundingClientRect().top - 8
-        if (Math.abs(off) > 4) b.scrollTop += off
-      } else {
-        const off = el.getBoundingClientRect().top - 8
-        if (Math.abs(off) > 60) el.scrollIntoView({ block: 'start' })
-      }
-    }, 250)
-    return () => {
-      window.clearTimeout(t)
-      window.clearInterval(iv)
-      window.removeEventListener('wheel', cancel)
-      window.removeEventListener('touchstart', cancel)
-      window.removeEventListener('keydown', cancel)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lane])
+    // A buyer arriving on a lane starts at the top of it.
+    box.current?.scrollTo({ top: 0 })
+  }, [active])
+  const counts: Record<LaneId, number> = { ea: eaWork.length, notion: notion.length, auto: automation.length }
+  const next = LANES[(LANES.findIndex((l) => l.id === active) + 1) % LANES.length]
   const show = (w: EaWork) => {
     setOpen(w)
     dlg.current?.showModal()
@@ -169,19 +149,29 @@ export default function ProjectsGrid() {
         </h1>
         <p className="pgrid__lede">
           Ten pieces of executive support I delivered for a real client, nine executive support sample builds (marked as
-          samples), nine Notion systems and four tested automations. Every system ships with a guide to run it and a written
+          samples), nine Notion systems and three tested automations. Every system ships with a guide to run it and a written
           list of how it breaks.
         </p>
       </header>
 
       {/* data-lenis-prevent: this box scrolls by itself; without it the page's smooth-scroll swallows the wheel. */}
       <div className="home__glass pgrid__glass pgrid__glass--scroll" ref={box} data-lenis-prevent>
-        <nav className="lanejump" aria-label="Jump to a section">
-          <button type="button" onClick={() => jump('lane-ea')}>Executive support</button>
-          <button type="button" onClick={() => jump('lane-notion')}>Notion systems</button>
-          <button type="button" onClick={() => jump('lane-auto')}>Automation</button>
+        <nav className="lanetabs" aria-label="Choose a section">
+          {LANES.map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              className={`lanetab${active === l.id ? ' is-active' : ''}`}
+              aria-current={active === l.id ? 'page' : undefined}
+              onClick={() => pick(l.id)}
+            >
+              {l.label}
+              <span className="lanetab__n">{counts[l.id]}</span>
+            </button>
+          ))}
         </nav>
 
+        {active === 'ea' && (
         <div className="ealane">
           <EaBackdrop />
         <h2 className="lane__title" id="lane-ea">Executive support</h2>
@@ -226,7 +216,9 @@ export default function ProjectsGrid() {
           </div>
         ))}
         </div>
+        )}
 
+        {active === 'notion' && (
         <div className="nlane">
         <h2 className="lane__title" id="lane-notion">Notion systems</h2>
         <div className="nproof">
@@ -270,18 +262,27 @@ export default function ProjectsGrid() {
           </>
         )}
         </div>
+        )}
 
+        {active === 'auto' && (
         <div className="autolane">
           <AutoCanvas />
         <h2 className="lane__title" id="lane-auto">Automation</h2>
-        <p className="sysnote">Four tested builds: one for a fictional business, one live on this site’s contact form, one that sorts test leads with AI in n8n, and one that sorts an inbox with AI and pings a phone. Every screenshot in them comes from a real run.</p>
-        <AutoFlow />
+        <p className="sysnote">Three tested builds: one that sorts an inbox with AI and pings a phone, one that sorts test leads with AI in n8n, and one live on this site’s contact form. Every screenshot in them comes from a real run.</p>
+        {/* 5 Dec 2026: strongest build first (v4), the live contact-form panel after the cards. */}
         <ul className="sysgrid" role="list">
           {automation.map((s) => (
             <SystemCard key={s.id} s={s} />
           ))}
         </ul>
+        <AutoFlow />
         </div>
+        )}
+
+        <button type="button" className="lanenext" onClick={() => pick(next.id)}>
+          Next: {next.label}
+          <ArrowRight size={14} weight="bold" aria-hidden="true" />
+        </button>
       </div>
 
       {/* data-lenis-prevent: without it the smooth scroll swallows the wheel and a tall image cannot be scrolled (S11). */}
