@@ -168,7 +168,7 @@ export default function FollowUpKeeperV5Runbook() {
               <span className="cs__n">02</span>
               <h2>The alarm workflow</h2>
               <p>
-                Error Trigger, then one Telegram message with the workflow name, the step it stopped at and the reason. It is
+                <strong>Alarm - workflow stopped (n8n):</strong> Error Trigger, then one Telegram message with the workflow name, the step it stopped at and the reason. It is
                 connected in v5 under Settings, Error workflow.
               </p>
             </section>
