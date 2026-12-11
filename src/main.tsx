@@ -20,6 +20,8 @@ const LeadCatcherV3Case = lazy(() => import('@/components/LeadCatcherV3Case'))
 const LeadCatcherV3Runbook = lazy(() => import('@/components/LeadCatcherV3Runbook'))
 const InboxSorterV4Case = lazy(() => import('@/components/InboxSorterV4Case'))
 const InboxSorterV4Runbook = lazy(() => import('@/components/InboxSorterV4Runbook'))
+const FollowUpKeeperV5Case = lazy(() => import('@/components/FollowUpKeeperV5Case'))
+const FollowUpKeeperV5Runbook = lazy(() => import('@/components/FollowUpKeeperV5Runbook'))
 const ExpenseTrackerCase = lazy(() => import('@/components/ExpenseTrackerCase'))
 const ToolRegisterCase = lazy(() => import('@/components/ToolRegisterCase'))
 const ExecutiveCalendarCase = lazy(() => import('@/components/ExecutiveCalendarCase'))
@@ -85,6 +87,8 @@ createRoot(container).render(
           <Route path="/projects/lead-catcher-v3/runbook" element={<LeadCatcherV3Runbook />} />
           <Route path="/projects/inbox-sorter-v4" element={<InboxSorterV4Case />} />
           <Route path="/projects/inbox-sorter-v4/runbook" element={<InboxSorterV4Runbook />} />
+          <Route path="/projects/follow-up-keeper-v5" element={<FollowUpKeeperV5Case />} />
+          <Route path="/projects/follow-up-keeper-v5/runbook" element={<FollowUpKeeperV5Runbook />} />
           <Route path="/projects/expense-tracker" element={<ExpenseTrackerCase />} />
           <Route path="/projects/tool-register" element={<ToolRegisterCase />} />
           <Route path="/projects/executive-calendar" element={<ExecutiveCalendarCase />} />
