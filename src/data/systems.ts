@@ -41,6 +41,18 @@ export const systems: NotionSystem[] = [
     tint: '#2869AA',
   },
   {
+    id: '16',
+    image: '/systems/16.jpg',
+    kind: 'Lead follow-up automation, v5',
+    title: 'Follow-up Keeper (sample)',
+    catches: 'Every morning it finds the leads nobody followed up, drafts each message in Gmail, and tells me on my phone. If it stops, it tells me that too.',
+    // On-site case study page and its runbook (11 Dec 2026). Text from the Automation chat's draft.
+    url: '/projects/follow-up-keeper-v5',
+    tint: '#9A5B1E',
+    tag: 'Automation',
+    cta: 'Read the case study',
+  },
+  {
     id: '15',
     image: '/systems/15.jpg',
     kind: 'Inbox automation, v4',

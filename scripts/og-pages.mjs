@@ -41,6 +41,15 @@ const PAGES = [
     image: '/og/inbox-sorter-v4.jpg',
     imageAlt: 'The n8n workflow for the inbox sorter: AI sorting with Gemini, the Gmail label and log, the Telegram alert and its failure road.',
   },
+  {
+    path: '/projects/follow-up-keeper-v5',
+    tabTitle: 'Follow-up Keeper (sample) · Francis Rowenn Devis',
+    title: 'Follow-up Keeper (Sample build)',
+    description:
+      'Every morning it finds the leads nobody followed up, drafts each message in Gmail, and tells me on my phone. If it stops, it tells me that too.',
+    image: '/og/follow-up-keeper-v5.jpg',
+    imageAlt: 'Four follow-up drafts waiting in Gmail at 10:01 AM, one per lead that was due.',
+  },
 ]
 
 // A page with child pages (/projects/x) needs a folder in dist/. On GitHub
