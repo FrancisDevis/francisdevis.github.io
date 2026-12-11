@@ -13,6 +13,7 @@ import { BOOKING_URL } from '@/data/profile'
  * 11 Dec 2026). Change the draft there first, then this file. Claude's own words: the headline,
  * the eyebrow, the facts sidebar, the runbook link, the alt text and the Book a call line.
  * The runbook is FollowUpKeeperV5Runbook.tsx (/projects/follow-up-keeper-v5/runbook).
+ * Captions for run-stopped.jpg and alarm-ran.jpg: the Automation chat's rulings of 11 Dec.
  * The walkthrough video is owed (his call 11 Dec: publish first, add the video after).
  */
 
@@ -76,12 +77,12 @@ const PROOF = [
   {
     f: 'run-stopped.jpg',
     alt: 'An n8n execution marked Error: the schedule step passed, Read pipeline failed with Problem in node Read pipeline, Sheet with name Leads-BROKEN not found',
-    c: 'Planted break: the sheet could not be read and the scheduled run stopped at step 2.',
+    c: 'Planted break, 10 Dec: the scheduled run stopped at step 2. The trigger was still named 8 AM then and set to 6:50 PM for this test. It runs at 10 AM now.',
   },
   {
     f: 'alarm-ran.jpg',
     alt: 'A second n8n execution one second later, marked Succeeded: Error Trigger, then Alert me: workflow stopped',
-    c: 'The separate alarm workflow, started by n8n one second later.',
+    c: 'The separate alarm workflow, started by n8n one second later. The label at the top is the version name I gave it when I published.',
   },
   {
     f: 'telegram-alarm.jpg',
