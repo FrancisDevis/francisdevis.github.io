@@ -52,6 +52,35 @@
         }
       })();
     </script>
+
+    <!-- After a push, a browser can hold the previous page for a few minutes (GitHub Pages lets it
+         cache the HTML), and that page asks for files the new build has removed: a blank screen
+         (seen 22 Dec 2026). If one of our own files fails to load, reload the page once. The
+         one-minute guard stops a loop when the visitor is simply offline. -->
+    <script>
+      (function () {
+        function recover() {
+          try {
+            var last = Number(sessionStorage.getItem('stale-reload') || 0);
+            if (Date.now() - last < 60000) return false;
+            sessionStorage.setItem('stale-reload', String(Date.now()));
+          } catch (e) {
+            return false;
+          }
+          window.location.reload();
+          return true;
+        }
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          var url = t && (t.tagName === 'SCRIPT' ? t.src : t.tagName === 'LINK' ? t.href : '');
+          if (url && url.indexOf('/assets/') > -1) recover();
+        }, true);
+        // Vite fires this when a page's own chunk is gone.
+        window.addEventListener('vite:preloadError', function (e) {
+          if (recover()) e.preventDefault();
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
