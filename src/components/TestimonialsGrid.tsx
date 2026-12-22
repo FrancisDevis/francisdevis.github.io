@@ -70,7 +70,7 @@ const CLIENTS: Client[] = [
     name: 'Australian consultancy',
     role: 'Notion operations, via VA Masters · Jun to Aug 2026',
     daily:
-      'Built four client workspaces end to end and audited three more. Wrote and localised 18 policies and audited 81 pages before handover. Delivered five days early.',
+      'Built four client workspaces end to end and audited three more. Made 18 policies with Notion AI, then localised and checked them. Audited 81 pages before handover. Delivered five days early.',
     work: ['Notion', 'SOPs', 'Audits'],
     Icon: Buildings,
   },
@@ -79,7 +79,7 @@ const CLIENTS: Client[] = [
     name: 'Nonprofit founder',
     role: 'Executive and personal assistant · Jun to Sep 2026',
     daily:
-      'Took the inbox from 6,081 conversations to zero, with 4,879 filed. Moved 557 tasks into Notion and set bookings and meeting notes to run without manual steps.',
+      'Took a mailbox of 6,081 conversations to inbox zero, with 4,879 filed to Read Later. Moved 557 tasks into Notion and set bookings and meeting notes to run without manual steps.',
     work: ['Inbox', 'Calendar', 'Notion'],
     Icon: EnvelopeSimple,
   },

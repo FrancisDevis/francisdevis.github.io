@@ -53,7 +53,7 @@ const STEPS = [
 const WHY: { t: string; d: ReactNode }[] = [
   {
     t: 'Make’s history alone is not proof.',
-    d: 'A step that fails and is skipped still shows “Success”. So every step that can fail has its own detour: it writes the failure to the Error log, then emails me.',
+    d: 'A step that fails and is skipped still shows “Success”. So every step that can fail has its own detour: it writes the failure to the Error log. If the check, the save or the draft fails, it also emails me.',
   },
   {
     t: 'When a lead is lost, the alert carries the lead.',

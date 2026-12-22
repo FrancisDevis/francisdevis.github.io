@@ -12,6 +12,7 @@ import { profile } from '@/data/profile'
  * rising per stretch of cable.
  *
  *   Ignition  0.00-0.30  nodes and cables draw in
+ *   (22 Dec 2026: shortened to about 2.1 s, and it plays once per browser; the times below are the old ones)
  *   Run       0.30-1.90  the execution streams the cables; nodes succeed as it
  *                        passes; words mask-reveal on the same progress value
  *   Lock      1.90-2.25  the last node succeeds, the status flips to done
@@ -31,9 +32,9 @@ import { profile } from '@/data/profile'
 const WORDS = `${profile.displayName.line1} ${profile.displayName.line2}`.split(' ')
 
 const IGNITE_MS = 300
-const RUN_MS = 1600
-const LOCK_MS = 350
-const FLY_MS = 900
+const RUN_MS = 900
+const LOCK_MS = 200
+const FLY_MS = 700
 
 /** Design units for the canvas, before the shared scale is applied. */
 const NODE = 40
@@ -55,8 +56,20 @@ const STEPS = [
   { label: 'Call booked', trigger: false, d: 'M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12M16 3v4M8 3v4M4 11h16M9 16l2 2l4 -4' },
 ] as const
 
+/** True once this browser has seen the intro. Storage can be blocked: then it simply plays. */
+const seen = (() => {
+  try {
+    const had = localStorage.getItem('intro-seen') === '1'
+    if (window.location.pathname === '/') localStorage.setItem('intro-seen', '1')
+    return had
+  } catch {
+    return false
+  }
+})()
+
 const shouldRun =
   typeof window !== 'undefined' &&
+  !seen &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
   window.location.pathname === '/'
 

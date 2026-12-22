@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00.160 --> 00:03.320
+Small businesses lose customers because nobody follows up.
+
+00:03.660 --> 00:05.580
+Someone asks about a class.
+
+00:05.690 --> 00:08.120
+The week gets busy and they never hear back.
+
+00:08.550 --> 00:11.030
+Here's a lead list with a stage for each person:
+
+00:11.370 --> 00:14.810
+New, Quote sent, Booked and Delivered.
+
+00:17.050 --> 00:20.060
+So this is a follow-up keeper I built in n8n.
+
+00:20.170 --> 00:22.530
+It's a sample build with made-up leads.
+
+00:23.240 --> 00:28.520
+At 10 every morning, it reads this sheet
+and counts how many days each person has waited.
+
+00:28.910 --> 00:30.420
+Rules decide who's due.
+
+00:30.690 --> 00:33.800
+A new lead after one day, a quote after two,
+
+00:33.990 --> 00:35.530
+a past client after 60.
+
+00:35.950 --> 00:37.760
+Anyone already booked is left alone.
+
+00:38.820 --> 00:42.300
+Here, AI drafts the follow-up. What this does is,
+
+00:42.840 --> 00:46.820
+Gemini writes a short message that fits the stage.
+
+00:47.130 --> 00:51.770
+The AI only writes the words. It doesn't decide
+who gets a message. The rules do.
+
+00:52.960 --> 00:54.930
+Moving on to this draft follow-up.
+
+00:56.150 --> 00:58.750
+Every message is saved as a draft, never sent.
+
+00:58.840 --> 01:00.780
+A person reads it and clicks Send.
+
+01:00.900 --> 01:03.100
+These drafts came from a scheduled run.
+
+01:03.440 --> 01:04.660
+I didn't click anything.
+
+01:05.570 --> 01:09.160
+So the sheet updates, so nobody gets
+the same nudge twice.
+
+01:09.690 --> 01:12.330
+Eve is booked, so she was skipped.
+
+01:13.490 --> 01:16.630
+And then one message on my phone with who's waiting.
+
+01:17.640 --> 01:21.240
+So the real challenge is this: errors, in the Executions tab.
+
+01:21.620 --> 01:23.240
+My first version looked finished.
+
+01:23.560 --> 01:26.490
+If a draft failed, it wrote the error to a log
+and pinged me.
+
+01:26.680 --> 01:29.780
+If the lead sheet can't be opened,
+the whole run stops right there.
+
+01:29.940 --> 01:31.050
+No log, no alert.
+
+01:31.510 --> 01:35.140
+My phone stays quiet and the lead goes cold.
+Nobody would know.
+
+01:35.550 --> 01:38.480
+So I built a second workflow
+whose only job is to watch this one.
+
+01:38.630 --> 01:41.570
+Then I broke the sheet on purpose
+and let the schedule run it.
+
+01:42.960 --> 01:47.050
+And then, one second later, I got this:
+which step, and why.
+
+01:48.120 --> 01:52.360
+I also had a run where every step showed green,
+but three names were wiped in the sheet.
+
+01:52.990 --> 01:56.620
+The update step was writing empty values
+into columns it shouldn't touch.
+
+01:57.080 --> 02:01.170
+Since then, I read the actual sheet after a run
+instead of trusting the green checks.

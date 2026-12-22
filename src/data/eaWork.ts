@@ -37,25 +37,26 @@ export const eaWork: EaWork[] = [
       'While recovering files from an old mailbox, I found an internal request that was written but never sent. It may be why a project payment had been stuck since May. I also flagged a missing vendor quote and mapped duplicate folders without moving anything, so the founder could decide.',
   },
   {
-    // REAL client work, added 8 Oct 2026. Title and text are his, word for word.
+    // REAL client work, added 8 Oct 2026. Title his. Text corrected 22 Dec 2026: Claude flagged the mismatch, he raised it with the founder.
     id: '14',
     image: '/ea/14.jpg',
     thumb: '/ea/thumb-14.jpg',
     kind: 'Invoice check',
     title: 'Flagged an invoice that did not match the trip',
     caption:
-      "Before merging a contractor's invoices, I noticed his daily rate covered 20 days while the trip budget assumed 26 to 32. I asked before merging so the total would be right.",
+      "While I merged a contractor's invoices, Claude flagged that his daily rate covered 20 days but the trip budget assumed 26 to 32. I asked the founder before merging. Her answer: no car hire on the weekends.",
   },
   {
     id: '01',
     // 8 Oct 2026: real screenshots, THE MAILBOX (6,081 in All Mail, taken 23 Aug) and AFTER (inbox zero), redacted by him.
-    // Earlier versions kept: 01.jpg (original), 01b.jpg (rebuilt 7 Oct).
-    image: '/ea/01c.jpg',
+    // Earlier versions kept: 01.jpg (original), 01b.jpg (rebuilt 7 Oct), 01c.jpg.
+    // 22 Dec 2026: 01d.jpg = 01c.jpg with its line corrected (4,879 sit in one label, not five).
+    image: '/ea/01d.jpg',
     thumb: '/ea/thumb-01c.jpg',
     kind: 'Inbox management',
     title: '6,081 conversations to inbox zero',
     caption:
-      'Nothing deleted. 4,879 filed into five labels that sort in the order to act: urgent, follow up, waiting, completed, read later. The inbox was then monitored every day.',
+      'Nothing deleted. 4,879 filed to one label, Read Later, so what needed action stood out under Urgent and Follow up. The inbox was then monitored every day.',
   },
   {
     id: '06',

@@ -43,8 +43,8 @@ export const systems: NotionSystem[] = [
   {
     id: '16',
     image: '/systems/16.jpg',
-    kind: 'Lead follow-up automation, v5',
-    title: 'Follow-up Keeper (sample)',
+    kind: 'Sample build · Follow-up Keeper',
+    title: 'The run stopped. One second later, the alarm started.',
     catches: 'Every morning it finds the leads nobody followed up, drafts each message in Gmail, and tells me on my phone. If it stops, it tells me that too.',
     // On-site case study page and its runbook (11 Dec 2026). Text from the Automation chat's draft.
     url: '/projects/follow-up-keeper-v5',
@@ -55,8 +55,8 @@ export const systems: NotionSystem[] = [
   {
     id: '15',
     image: '/systems/15.jpg',
-    kind: 'Inbox automation, v4',
-    title: 'AI Inbox Sorter (sample)',
+    kind: 'Sample build · AI Inbox Sorter',
+    title: 'n8n said Succeeded. The phone alert had failed.',
     catches: 'Gemini sorts every email, labels it in Gmail, logs it once, and pings my phone only when a human is needed.',
     // On-site case study page and its runbook (28 Nov 2026). Text from the Automation chat's draft.
     url: '/projects/inbox-sorter-v4',
@@ -67,8 +67,8 @@ export const systems: NotionSystem[] = [
   {
     id: '14',
     image: '/systems/14.jpg',
-    kind: 'Lead capture automation, v3',
-    title: 'AI lead sorter in n8n (sample)',
+    kind: 'Sample build · AI lead sorter in n8n',
+    title: 'When the AI failed, the lead was still saved.',
     catches: 'Gemini sorts every lead. If the AI fails, the lead is still saved and I get an alert.',
     // On-site case study page and its runbook (26 Nov 2026). Text approved by him in the Automation chat.
     url: '/projects/lead-catcher-v3',
@@ -79,9 +79,9 @@ export const systems: NotionSystem[] = [
   {
     id: '13',
     image: '/systems/13.jpg',
-    kind: 'Lead capture automation, v2',
+    kind: 'Sample build · Website lead catcher',
     title: 'Make said Success. A lead was missing. The alert is how I knew.',
-    catches: 'Emails me the moment a step fails, with the lead inside, while Make still says Success.',
+    catches: 'Emails me when a lead check, save or draft fails, while Make still says Success.',
     // On-site case study page and its runbook (11 Nov 2026). Live on this site's contact form.
     url: '/projects/lead-catcher-v2',
     tint: '#B23A5B',

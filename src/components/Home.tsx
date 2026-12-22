@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, ArrowRight } from '@/components/slab'
-import { profile, BOOKING_URL, LANE_LINKS } from '@/data/profile'
+import { ArrowRight } from '@/components/slab'
+import { profile, LANE_LINKS } from '@/data/profile'
 import ToolsMarquee from './ToolsMarquee'
 import HomeBento from './HomeBento'
+import HomeProof from './HomeProof'
 import { HomeProfile, HomeStats, HomeExplore } from './HomeMobile'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { useIsPhone } from '@/hooks/useMediaQuery'
@@ -11,7 +12,8 @@ import { useIsPhone } from '@/hooks/useMediaQuery'
  * Home. One viewport, three bands, no scroll:
  *
  *   head       the display line the intro writes, then the lede
- *   tools      "Tools I work with" beside the marquee, on its own plate
+ *   proof      four proof facts, each a link to its evidence (HomeProof, 22 Dec 2026).
+ *              Phones keep "Tools I work with" here; laptops have it on Services
  *   showcase   the bento - one card per view, see HomeBento - on its own
  *
  * The grid is `auto auto 1fr` so the showcase absorbs the slack instead of
@@ -44,12 +46,6 @@ export default function Home() {
             </span>
           </h1>
 
-          {!phone && (
-            <a className="home__cta" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-              Book a call
-              <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
-            </a>
-          )}
         </div>
 
         <p className="home__lede">{hero.body}</p>
@@ -67,15 +63,21 @@ export default function Home() {
       {/* Two plates, not one. The tools band and the bento are different
           objects - a strip you read across and a grid you pick from - and one
           shared sheet made the strip look like the bento's header. */}
-      <div className="home__glass home__glass--tools">
-        <div className="home__tools">
-          <div className="home__tools-head">
-            <span className="home__tools-eyebrow">Daily drivers</span>
-            <h2 className="home__tools-label">Tools I work with</h2>
+      {phone ? (
+        <div className="home__glass home__glass--tools">
+          <div className="home__tools">
+            <div className="home__tools-head">
+              <span className="home__tools-eyebrow">Daily drivers</span>
+              <h2 className="home__tools-label">Tools I work with</h2>
+            </div>
+            <ToolsMarquee />
           </div>
-          <ToolsMarquee />
         </div>
-      </div>
+      ) : (
+        <div className="home__glass home__glass--tools">
+          <HomeProof />
+        </div>
+      )}
 
       {phone ? (
         <HomeExplore />

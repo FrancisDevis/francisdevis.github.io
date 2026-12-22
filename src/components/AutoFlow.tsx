@@ -17,7 +17,7 @@ const STEPS = [
 
 export default function AutoFlow() {
   return (
-    <figure className="aflow" aria-label="How the live lead catcher runs: website form, bot check, duplicate check, lead saved to the sheet, reply drafted for me to send, new-lead ping. If a step fails, it is logged and an alert email reaches me.">
+    <figure className="aflow" aria-label="How the live lead catcher runs: website form, bot check, duplicate check, lead saved to the sheet, reply drafted for me to send, new-lead ping. If the check, save or draft fails, it is logged and an alert email reaches me.">
       <figcaption className="aflow__cap">
         <span className="aflow__live" aria-hidden="true" />
         Running on this site’s contact form
@@ -33,7 +33,7 @@ export default function AutoFlow() {
       </ol>
       <p className="aflow__fail">
         <Warning size={16} weight="fill" aria-hidden="true" />
-        If a step fails: logged, and an alert email reaches me with the lead inside.
+        If the check, save or draft fails: logged, and an alert email reaches me.
       </p>
     </figure>
   )

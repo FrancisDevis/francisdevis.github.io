@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowLeft, CalendarBlank } from '@/components/slab'
+import CaseVideo from '@/components/CaseVideo'
 import ZoomFigure from '@/components/ZoomFigure'
 import usePageTitle from '@/hooks/usePageTitle'
 import { BOOKING_URL } from '@/data/profile'
@@ -39,7 +40,7 @@ const WHY = [
   },
   { t: 'The log is saved before the alert is sent.', d: 'A broken phone alert can never cost you the record of an email.' },
   {
-    t: 'A failure is never silent.',
+    t: 'A failed phone alert is never silent.',
     d: 'n8n listed the failed Telegram run as “Succeeded”. That is why the error road writes its own row and sends its own email, so the owner hears about it either way.',
   },
   { t: 'Least access.', d: 'The Gmail connection can read and label email (gmail.modify). It cannot permanently delete anything.' },
@@ -115,6 +116,9 @@ export default function InboxSorterV4Case() {
         <h1 className="pgrid__title" id="cs-title">
           AI Inbox Sorter (Sample build)
         </h1>
+        <p className="pgrid__lede">
+          Gemini sorts every email, labels it in Gmail, logs it once, and pings a phone only when a person is needed.
+        </p>
       </header>
 
       {/* data-lenis-prevent: this box scrolls by itself (same as Projects). */}
@@ -154,6 +158,7 @@ export default function InboxSorterV4Case() {
           </aside>
 
           <article className="cs__main">
+            <CaseVideo src="/video/inbox-sorter-v4.mp4" poster="/video/inbox-sorter-v4.jpg" title="Watch it run" length="1 min 46 s" />
             <section id="cs-does" className="cs__sec">
               <span className="cs__n">01</span>
               <h2>What This System Does</h2>

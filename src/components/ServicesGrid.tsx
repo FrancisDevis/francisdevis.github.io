@@ -1,3 +1,4 @@
+import ToolsMarquee from './ToolsMarquee'
 import type { CSSProperties } from 'react'
 import { MagnifyingGlass, Hammer, Handshake, CheckCircle } from '@/components/slab'
 import type { Icon } from '@/components/slab'
@@ -120,7 +121,7 @@ const SERVICES: Service[] = [
     description: 'Lead automations in Make and n8n, checked for what quietly breaks, then fixed and tested.',
     chip: 'Automation',
     logos: [MAKE, N8N, GEMINI, TALLY, NOTION, GMAIL, SHEETS],
-    bullets: ['Every failure logged and alerted', 'A person approves every email', 'Every fix tested and written down'],
+    bullets: ['Failures logged, with an alert to you', 'A person approves every email', 'Every fix tested and written down'],
   },
 ]
 
@@ -223,6 +224,11 @@ export default function ServicesGrid() {
           </ul>
         </div>
 
+        {/* 22 Dec 2026: moved here from the laptop Home, where proof took its place. */}
+        <div className="svctools">
+          <h2 className="svctools__title">Tools I work with</h2>
+          <ToolsMarquee />
+        </div>
       </div>
     </section>
   )

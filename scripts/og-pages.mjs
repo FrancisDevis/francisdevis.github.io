@@ -50,12 +50,102 @@ const PAGES = [
     image: '/og/follow-up-keeper-v5.jpg',
     imageAlt: 'Four follow-up drafts waiting in Gmail at 10:01 AM, one per lead that was due.',
   },
+  {
+    path: '/projects/executive-calendar',
+    tabTitle: 'Executive calendar (sample) · Francis Rowenn Devis',
+    title: 'One calendar, six rules, a week that checks itself. (Sample build)',
+    description:
+      'Demonstration build for a fictional founder. The calendar is a real Google Calendar; every result comes from the check reading it on 7 October 2026.',
+    image: '/og/executive-calendar.jpg',
+    imageAlt: 'Screenshot from the executive calendar sample build.',
+  },
+  {
+    path: '/projects/expense-tracker',
+    tabTitle: 'Multi-company expense tracker (sample) · Francis Rowenn Devis',
+    title: 'Three businesses, one sheet, every month checked against the bank. (Sample build)',
+    description:
+      'Demonstration build for a fictional holding company. Every number and screenshot comes from real runs of this sheet on 6 October 2026.',
+    image: '/og/expense-tracker.jpg',
+    imageAlt: 'Screenshot from the multi-company expense tracker sample build.',
+  },
+  {
+    path: '/projects/meeting-tracker',
+    tabTitle: 'Meeting to action tracker (sample) · Francis Rowenn Devis',
+    title: 'Every commitment owned, dated and chased before it slips. (Sample build)',
+    description:
+      'Sample build by Francis Devis. Fictional company and people. A working system built to show how meetings turn into owned, dated tasks and how owners get chased before deadlines, not after.',
+    image: '/og/meeting-tracker.jpg',
+    imageAlt: 'Screenshot from the meeting to action tracker sample build.',
+  },
+  {
+    path: '/projects/qa-audit',
+    tabTitle: 'Website QA audit (sample) · Francis Rowenn Devis',
+    title: 'Every problem on a real website, with proof and a fix. (Sample audit)',
+    description:
+      'SAMPLE AUDIT. Fullers Bookshop did not ask for this audit and has not seen it. Public pages only, read on 17 Oct 2026. Nothing was submitted, bought or signed up for.',
+    image: '/og/qa-audit.jpg',
+    imageAlt: 'Screenshot from the website qa audit sample audit.',
+  },
+  {
+    path: '/projects/recruitment-tracker',
+    tabTitle: 'Recruitment tracker (sample) · Francis Rowenn Devis',
+    title: 'No candidate left waiting, no offer before references. (Sample build)',
+    description:
+      'Sample build by Francis Devis. Fictional company and people. A working system built to show how a two-role hiring round stays moving, with nothing sent before it is checked.',
+    image: '/og/recruitment-tracker.jpg',
+    imageAlt: 'Screenshot from the recruitment tracker sample build.',
+  },
+  {
+    path: '/projects/retreat-planner',
+    tabTitle: 'Retreat itinerary and run of show (sample) · Francis Rowenn Devis',
+    title: 'Eight guests, four cities, six problems caught a week out. (Sample build)',
+    description:
+      'Sample build by Francis Devis. Fictional client, illustrative prices in USD. Bali, Thu 12 to Sun 15 Nov 2026, 8 guests flying in from 4 cities.',
+    image: '/og/retreat-planner.jpg',
+    imageAlt: 'Screenshot from the retreat itinerary and run of show sample build.',
+  },
+  {
+    path: '/projects/sales-tracker',
+    tabTitle: 'Sales pipeline and commission tracker (sample) · Francis Rowenn Devis',
+    title: 'No deal goes quiet, no commission paid before the client pays. (Sample build)',
+    description:
+      'Sample build by Francis Devis. Fictional company and people. A working system built to show how a three-rep sales team keeps its pipeline honest, with no commission paid before the client pays.',
+    image: '/og/sales-tracker.jpg',
+    imageAlt: 'Screenshot from the sales pipeline and commission tracker sample build.',
+  },
+  {
+    path: '/projects/tool-register',
+    tabTitle: 'Software register (sample) · Francis Rowenn Devis',
+    title: 'Twenty subscriptions, three companies, one review that pays for itself. (Sample build)',
+    description:
+      'Demonstration build for a fictional holding company. Prices are illustrative; every flag and total comes from real runs of this sheet on 7 October 2026.',
+    image: '/og/tool-register.jpg',
+    imageAlt: 'Screenshot from the software register sample build.',
+  },
+  {
+    path: '/projects/travel-booking',
+    tabTitle: 'Travel booking check (sample) · Francis Rowenn Devis',
+    title: 'Four real flights, four real hotels, one trip that meets every rule. (Sample build)',
+    description:
+      'Sample build by Francis Devis. Fictional client, real prices as seen on 3 Nov 2026. Nothing was booked or paid.',
+    image: '/og/travel-booking.jpg',
+    imageAlt: 'Screenshot from the travel booking check sample build.',
+  },
+]
+
+// Pages that only need to answer 200 instead of 404 (runbooks and the old v1 page): homepage picture, own tab title.
+const PLAIN = [
+  ['/projects/lead-catcher', 'Lead catcher (sample) · Francis Rowenn Devis'],
+  ['/projects/lead-catcher-v2/runbook', 'Runbook: Website lead catcher v2 (sample) · Francis Rowenn Devis'],
+  ['/projects/lead-catcher-v3/runbook', 'Runbook: AI lead sorter in n8n (sample) · Francis Rowenn Devis'],
+  ['/projects/inbox-sorter-v4/runbook', 'Runbook: AI Inbox Sorter (sample) · Francis Rowenn Devis'],
+  ['/projects/follow-up-keeper-v5/runbook', 'Runbook: Follow-up Keeper (sample) · Francis Rowenn Devis'],
 ]
 
 // A page with child pages (/projects/x) needs a folder in dist/. On GitHub
 // Pages a folder can turn /projects into a redirect to /projects/, so the
 // parent gets its own copy of the app too (unchanged homepage tags).
-const PARENTS = ['/projects']
+const PARENTS = ['/projects', '/services', '/testimonials', '/about', '/contact']
 
 const base = readFileSync(join(DIST, 'index.html'), 'utf8')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -92,6 +182,14 @@ for (const p of PAGES) {
     'og:image',
   )
   write(p.path, h)
+}
+
+for (const [path, title] of PLAIN) {
+  let h = swap(base, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`, 'title')
+  h = swap(h, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${SITE + path}" />`, 'canonical')
+  h = swap(h, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(title)}" />`, 'og:title')
+  h = swap(h, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${SITE + path}" />`, 'og:url')
+  write(path, h)
 }
 
 console.log(`og-pages: ${PAGES.length} page(s) with their own tags, ${PARENTS.length} parent copy(ies)`)

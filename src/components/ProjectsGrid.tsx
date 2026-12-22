@@ -86,7 +86,7 @@ const EA_GROUPS = [
 const NOTION_PROOF = [
   { n: '4', label: 'Client workspaces built end to end' },
   { n: '3', label: 'More audited' },
-  { n: '18', label: 'Policies written and localised' },
+  { n: '18', label: 'Policies made with Notion AI, localised and checked by me' },
   { n: '81', label: 'Pages audited before handover' },
   { n: '5', label: 'Days early' },
 ]
@@ -111,6 +111,9 @@ const LANES: { id: LaneId; label: string }[] = [
  */
 export default function ProjectsGrid() {
   const phone = useIsPhone()
+  // Phones: a long list opens with its first four cards (22 Dec 2026: the lane was ten screens tall).
+  const [full, setFull] = useState<string[]>([])
+  const short = (key: string, n: number) => phone && n > 6 && !full.includes(key)
   const dlg = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState<EaWork | null>(null)
   const box = useRef<HTMLDivElement>(null)
@@ -148,9 +151,8 @@ export default function ProjectsGrid() {
           Client work and live systems. Open any of them.
         </h1>
         <p className="pgrid__lede">
-          Ten pieces of executive support I delivered for a real client, nine executive support sample builds (marked as
-          samples), nine Notion systems and four tested automations. Every system ships with a guide to run it and a written
-          list of how it breaks.
+          Real client work comes first. Samples are marked as samples, and each one comes with a guide to run it and a list
+          of how it breaks.
         </p>
       </header>
 
@@ -180,7 +182,7 @@ export default function ProjectsGrid() {
             <h3 className="lane__group">{heading}</h3>
             <p className="sysnote">{note}</p>
             <ul className="sysgrid" role="list">
-              {list.map((w) => {
+              {(short(heading, list.length) ? list.slice(0, 4) : list).map((w) => {
                 const inner = (
                   <>
                     <span className="syscard__shot eacard__shot">
@@ -213,6 +215,11 @@ export default function ProjectsGrid() {
                 )
               })}
             </ul>
+            {short(heading, list.length) && (
+              <button type="button" className="showall" onClick={() => setFull((f) => [...f, heading])}>
+                Show all {list.length}
+              </button>
+            )}
           </div>
         ))}
         </div>
@@ -247,10 +254,15 @@ export default function ProjectsGrid() {
         </p>
         <NotionSketch />
         <ul className="sysgrid" role="list">
-          {notion.map((s) => (
+          {(short('notion', notion.length) ? notion.slice(0, 4) : notion).map((s) => (
             <SystemCard key={s.id} s={s} />
           ))}
         </ul>
+        {short('notion', notion.length) && (
+          <button type="button" className="showall" onClick={() => setFull((f) => [...f, 'notion'])}>
+            Show all {notion.length}
+          </button>
+        )}
         {!phone && BARREL.length > 0 && (
           <>
             <p className="sysnote">Every build in one view. Drag to spin, click a page to open it.</p>

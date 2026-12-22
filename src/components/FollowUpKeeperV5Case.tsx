@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowLeft, CalendarBlank } from '@/components/slab'
+import CaseVideo from '@/components/CaseVideo'
 import ZoomFigure from '@/components/ZoomFigure'
 import usePageTitle from '@/hooks/usePageTitle'
 import { BOOKING_URL } from '@/data/profile'
@@ -14,7 +15,7 @@ import { BOOKING_URL } from '@/data/profile'
  * the eyebrow, the facts sidebar, the runbook link, the alt text and the Book a call line.
  * The runbook is FollowUpKeeperV5Runbook.tsx (/projects/follow-up-keeper-v5/runbook).
  * Captions for run-stopped.jpg and alarm-ran.jpg: the Automation chat's rulings of 11 Dec.
- * The walkthrough video is owed (his call 11 Dec: publish first, add the video after).
+ * Walkthrough video added 22 Dec: public/video/, a 2-minute cut of his 13 Dec recording.
  */
 
 const IMG = '/case/follow-up-keeper-v5/'
@@ -25,7 +26,7 @@ const TOOLS = ['n8n', 'Gemini', 'Gmail', 'Google Sheets', 'Telegram API']
 const SECTIONS = [
   { id: 'cs-does', n: '01', t: 'What This System Does' },
   { id: 'cs-why', n: '02', t: 'Why This Setup Works' },
-  { id: 'cs-found', n: '03', t: 'The quiet failure I found' },
+  { id: 'cs-found', n: '03', t: 'The quiet failure Claude flagged' },
   { id: 'cs-outcome', n: '04', t: 'Outcome' },
   { id: 'cs-proof', n: '05', t: 'Proof' },
   { id: 'cs-limits', n: '06', t: 'Honest limits' },
@@ -125,6 +126,9 @@ export default function FollowUpKeeperV5Case() {
         <h1 className="pgrid__title" id="cs-title">
           Follow-up Keeper (Sample build)
         </h1>
+        <p className="pgrid__lede">
+          Finds the leads nobody followed up, drafts each message in Gmail for a person to send, and raises an alarm if the run stops.
+        </p>
       </header>
 
       {/* data-lenis-prevent: this box scrolls by itself (same as Projects). */}
@@ -164,6 +168,7 @@ export default function FollowUpKeeperV5Case() {
           </aside>
 
           <article className="cs__main">
+            <CaseVideo src="/video/follow-up-keeper-v5.mp4" poster="/video/follow-up-keeper-v5.jpg" captions="/video/follow-up-keeper-v5.vtt" title="Watch it run" length="2 min" />
             <section id="cs-does" className="cs__sec">
               <span className="cs__n">01</span>
               <h2>What This System Does</h2>
@@ -192,11 +197,11 @@ export default function FollowUpKeeperV5Case() {
 
             <section id="cs-found" className="cs__sec">
               <span className="cs__n">03</span>
-              <h2>The quiet failure I found before shipping</h2>
+              <h2>The quiet failure Claude flagged before shipping</h2>
               <p>
-                My first version logged every failed draft and looked finished. Then I checked the first step. If the lead
-                sheet could not be opened, the whole run stopped with no log and no alert. At 10 AM the owner would see no
-                message and think “no follow-ups today”.
+                My first version logged every failed draft and looked finished. Then Claude read the workflow’s settings and
+                flagged the first step. If the lead sheet could not be opened, the whole run stopped with no log and no
+                alert. At 10 AM the owner would see no message and think “no follow-ups today”.
               </p>
               <p>
                 So I added the alarm workflow, then broke the sheet connection on purpose and let the schedule start it. The
