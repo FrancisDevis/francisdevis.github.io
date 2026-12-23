@@ -10,7 +10,15 @@ import { useRef, useState } from 'react'
  * the readable zoom (900 px, swipe sideways) and back. Only wide pictures (1.6 : 1 or wider)
  * get the switch: a near-square one is already readable fitted. Laptop is unchanged (no chip).
  */
-export default function ZoomFigure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+export default function ZoomFigure({ src, alt, caption, close, phone }: {
+  src: string
+  alt: string
+  caption: string
+  /** Optional closer crop shown on the page (the popup always opens the whole picture). */
+  close?: string
+  /** Optional crop for phones, 700 px and below. */
+  phone?: string
+}) {
   const dlg = useRef<HTMLDialogElement>(null)
   const [zoomed, setZoomed] = useState(false)
   const [wide, setWide] = useState(false)
@@ -18,7 +26,10 @@ export default function ZoomFigure({ src, alt, caption }: { src: string; alt: st
   return (
     <figure className="cs__fig cs__fig--zoom">
       <button type="button" className="cs__zoom" onClick={() => dlg.current?.showModal()} aria-label={`Open full size: ${caption}`}>
-        <img src={src} alt={alt} loading="lazy" />
+        <picture>
+          {phone && <source media="(max-width: 700px)" srcSet={phone} />}
+          <img src={close ?? src} alt={alt} loading="lazy" />
+        </picture>
         <span className="cs__zoom-hint">Open full size</span>
       </button>
       <figcaption>{caption}</figcaption>

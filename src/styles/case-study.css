@@ -267,3 +267,12 @@
 .rb-break p:last-child { margin-bottom: 0; }
 .rb-break__k { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange-ink); margin-bottom: 2px; }
 .cs__sec code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; padding: 1px 5px; border-radius: 5px; background: color-mix(in srgb, var(--navy) 7%, transparent); }
+
+/* The founder's inbox (23 Dec 2026): three stat tiles, and the picture before the story. */
+.cs__stats--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cs__sec--pic { padding: 14px; }
+.cs__sec--pic .cs__fig { margin: 0; }
+@media (max-width: 700px) {
+  .cs__stats--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs__stats--3 li:first-child { grid-column: 1 / -1; }
+}

@@ -53,7 +53,7 @@ export const profile: Profile = {
   email: 'francisrowennd@gmail.com',
   location: 'Tarlac City, Philippines',
   stats: [
-    { value: '6,081', label: 'Conversations to inbox zero', Icon: EnvelopeSimple },
+    { value: '~6,000', label: 'Emails sorted in four days', Icon: EnvelopeSimple },
     { value: '81', label: 'Client pages audited', Icon: ListChecks },
     { value: '4', label: 'Automations tested', Icon: Lightning },
   ],

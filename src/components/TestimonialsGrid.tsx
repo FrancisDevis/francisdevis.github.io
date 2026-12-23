@@ -79,7 +79,7 @@ const CLIENTS: Client[] = [
     name: 'Nonprofit founder',
     role: 'Executive and personal assistant · Jun to Sep 2026',
     daily:
-      'Took a mailbox of 6,081 conversations to inbox zero, with 4,879 filed to Read Later. Moved 557 tasks into Notion and set bookings and meeting notes to run without manual steps.',
+      'Sorted about 6,000 emails by hand in four days, with 4,879 filed to Read Later. Moved 557 tasks into Notion and set bookings and meeting notes to run without manual steps.',
     work: ['Inbox', 'Calendar', 'Notion'],
     Icon: EnvelopeSimple,
   },

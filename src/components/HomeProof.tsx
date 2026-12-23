@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom'
  * 10 Dec, run stopped 6:50:44 PM, alarm workflow started 6:50:45 PM.
  */
 const PROOF = [
-  { n: '6,081', label: 'conversations in a mailbox taken to zero', to: '/projects?lane=ea' },
+  { n: '~6,000', label: 'emails sorted by hand in four days', to: '/projects/founder-inbox' },
   { n: '81', label: 'client pages audited before handover', to: '/projects?lane=notion' },
   { n: '1 second', label: 'from stopped test run to alarm', to: '/projects/follow-up-keeper-v5' },
   { n: '3', label: 'written testimonials, two public on LinkedIn', to: '/testimonials' },

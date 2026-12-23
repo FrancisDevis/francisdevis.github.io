@@ -48,15 +48,13 @@ export const eaWork: EaWork[] = [
   },
   {
     id: '01',
-    // 8 Oct 2026: real screenshots, THE MAILBOX (6,081 in All Mail, taken 23 Aug) and AFTER (inbox zero), redacted by him.
-    // Earlier versions kept: 01.jpg (original), 01b.jpg (rebuilt 7 Oct), 01c.jpg.
-    // 22 Dec 2026: 01d.jpg = 01c.jpg with its line corrected (4,879 sit in one label, not five).
-    image: '/ea/01d.jpg',
-    thumb: '/ea/thumb-01c.jpg',
+    // REAL client work. Opens its own page since 23 Dec 2026 (FounderInboxCase.tsx).
+    url: '/projects/founder-inbox',
+    thumb: '/case/founder-inbox/thumb.jpg',
     kind: 'Inbox management',
-    title: '6,081 conversations to inbox zero',
+    title: 'About 6,000 emails, sorted by hand in four days',
     caption:
-      'Nothing deleted. 4,879 filed to one label, Read Later, so what needed action stood out under Urgent and Follow up. The inbox was then monitored every day.',
+      'Nothing deleted. 4,879 filed to one label, Read Later, so what needed action stood out under Urgent and Follow-Up. The inbox was checked every day while I worked with her.',
   },
   {
     id: '06',

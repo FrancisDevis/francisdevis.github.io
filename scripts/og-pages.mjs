@@ -15,6 +15,15 @@ const DIST = join(process.cwd(), 'dist')
 
 const PAGES = [
   {
+    path: '/projects/founder-inbox',
+    tabTitle: "A founder's inbox, sorted to zero · Francis Rowenn Devis",
+    title: 'Late invoices were mixed in with newsletters. I got the inbox to zero.',
+    description:
+      'I sorted a Sydney nonprofit founder’s Gmail by hand, agreed the rules with her first, and ran it from June 2026.',
+    image: '/og/founder-inbox.jpg',
+    imageAlt: 'Her Gmail on 25 June 2026: no emails left in the inbox, five numbered labels in the side bar.',
+  },
+  {
     path: '/projects/lead-catcher-v2',
     tabTitle: 'Website lead catcher v2 (sample) · Francis Rowenn Devis',
     title: 'Make said Success. A lead was missing. The alert is how I knew. (Sample build)',

@@ -23,6 +23,7 @@ const InboxSorterV4Runbook = lazy(() => import('@/components/InboxSorterV4Runboo
 const FollowUpKeeperV5Case = lazy(() => import('@/components/FollowUpKeeperV5Case'))
 const FollowUpKeeperV5Runbook = lazy(() => import('@/components/FollowUpKeeperV5Runbook'))
 const ExpenseTrackerCase = lazy(() => import('@/components/ExpenseTrackerCase'))
+const FounderInboxCase = lazy(() => import('@/components/FounderInboxCase'))
 const ToolRegisterCase = lazy(() => import('@/components/ToolRegisterCase'))
 const ExecutiveCalendarCase = lazy(() => import('@/components/ExecutiveCalendarCase'))
 const RetreatPlannerCase = lazy(() => import('@/components/RetreatPlannerCase'))
@@ -90,6 +91,7 @@ createRoot(container).render(
           <Route path="/projects/follow-up-keeper-v5" element={<FollowUpKeeperV5Case />} />
           <Route path="/projects/follow-up-keeper-v5/runbook" element={<FollowUpKeeperV5Runbook />} />
           <Route path="/projects/expense-tracker" element={<ExpenseTrackerCase />} />
+          <Route path="/projects/founder-inbox" element={<FounderInboxCase />} />
           <Route path="/projects/tool-register" element={<ToolRegisterCase />} />
           <Route path="/projects/executive-calendar" element={<ExecutiveCalendarCase />} />
           <Route path="/projects/retreat-planner" element={<RetreatPlannerCase />} />
