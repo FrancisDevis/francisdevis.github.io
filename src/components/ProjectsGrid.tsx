@@ -5,7 +5,8 @@ import { systems, type NotionSystem } from '@/data/systems'
 import { eaWork, type EaWork } from '@/data/eaWork'
 import type { Funnel } from '@/data/funnels'
 import { useIsPhone } from '@/hooks/useMediaQuery'
-import AutoFlow, { AutoCanvas } from './AutoFlow'
+import AutoFlow from './AutoFlow'
+import BreakIt from './BreakIt'
 import EaBackdrop from './EaBackdrop'
 import NotionSketch from './NotionSketch'
 import { BOOKING_URL } from '@/data/profile'
@@ -89,6 +90,14 @@ const NOTION_PROOF = [
   { n: '18', label: 'Policies made with Notion AI, localised and checked by me' },
   { n: '81', label: 'Pages audited before handover' },
   { n: '5', label: 'Days early' },
+]
+
+/** Automation lane. v2 to v5 case studies; the n8n count is the 10 Dec 2026 GitHub check (Lane_Automation). */
+const AUTO_PROOF = [
+  { n: '4', label: 'Builds, each one broken on purpose to see what happens' },
+  { n: '1 sec', label: 'From a stopped run to its alarm starting' },
+  { n: '18 of 2,061', label: 'Public n8n workflows with a step that reports a stopped run (GitHub, December 2026)' },
+  { n: '1', label: 'Running live on this site’s contact form since November' },
 ]
 
 const notion = systems.filter((s) => (s.tag ?? 'Notion system') === 'Notion system')
@@ -278,11 +287,29 @@ export default function ProjectsGrid() {
 
         {active === 'auto' && (
         <div className="autolane">
-          <AutoCanvas />
         <h2 className="lane__title" id="lane-auto">Automation</h2>
-        <p className="sysnote">Four tested builds: one that drafts lead follow-ups every morning and raises an alarm if it stops, one that sorts an inbox with AI and pings a phone, one that sorts test leads with AI in n8n, and one live on this site’s contact form. Every screenshot in them comes from a real run.</p>
+        {/* Phones: the cards sit about three screens down, so this jumps to them. */}
+        <button
+          type="button"
+          className="autojump"
+          onClick={() => document.getElementById('auto-builds')?.scrollIntoView({ block: 'start' })}
+        >
+          See all {automation.length} builds
+          <ArrowRight size={13} weight="bold" aria-hidden="true" />
+        </button>
+        <BreakIt />
+        <ul className="nproof__tiles autoproof" role="list">
+          {AUTO_PROOF.map((t) => (
+            <li key={t.label} className="nproof__tile">
+              <span className="nproof__n">{t.n}</span>
+              <span className="nproof__label">{t.label}</span>
+            </li>
+          ))}
+        </ul>
+        <h3 className="lane__group" id="auto-builds">Four builds you can open</h3>
+        <p className="sysnote">Sample builds, labelled as samples. Every screenshot in them comes from a real run.</p>
         {/* 11 Dec 2026: newest build first (v5, then v4), the live contact-form panel after the cards. */}
-        <ul className="sysgrid" role="list">
+        <ul className="sysgrid sysgrid--two" role="list">
           {automation.map((s) => (
             <SystemCard key={s.id} s={s} />
           ))}

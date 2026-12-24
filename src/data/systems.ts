@@ -42,7 +42,7 @@ export const systems: NotionSystem[] = [
   },
   {
     id: '16',
-    image: '/systems/16.jpg',
+    image: '/systems/16b.jpg',
     kind: 'Sample build · Follow-up Keeper',
     title: 'The run stopped. One second later, the alarm started.',
     catches: 'Every morning it finds the leads nobody followed up, drafts each message in Gmail, and tells me on my phone. If it stops, it tells me that too.',

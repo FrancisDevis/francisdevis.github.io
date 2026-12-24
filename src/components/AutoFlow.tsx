@@ -38,13 +38,3 @@ export default function AutoFlow() {
     </figure>
   )
 }
-
-/** The lane's backdrop: faint cables on the dotted canvas, behind the cards. Decorative only. */
-export function AutoCanvas() {
-  return (
-    <svg className="autolane__cables" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 30 C 22 30, 26 62, 50 62 S 78 38, 100 38" />
-      <path d="M0 78 C 24 78, 30 50, 52 50 S 80 84, 100 84" />
-    </svg>
-  )
-}
