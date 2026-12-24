@@ -2,7 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'node:path'
 
-export default defineConfig({
+// isSsrBuild: the small build of scripts/prerender.tsx, which runs in Node and needs no chunks.
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   resolve: {
     alias: {
@@ -33,10 +34,8 @@ export default defineConfig({
     cssCodeSplit: true,
     rollupOptions: {
       output: {
-        manualChunks: {
-          three: ['three'],
-        },
+        manualChunks: isSsrBuild ? undefined : { three: ['three'] },
       },
     },
   },
-})
+}))

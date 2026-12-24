@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { PaperPlaneTilt, CheckCircle, WarningCircle, EnvelopeSimple, ArrowUpRight, CaretDown, CalendarBlank } from '@/components/slab'
 import { FAQS } from '@/data/faqs'
 import { profile, BOOKING_URL } from '@/data/profile'
@@ -31,7 +32,31 @@ const FLIGHT_MS = 650
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
+/** /contact?about=automation (or notion, inbox): the link under each lane's test opens the form on the same question. */
+const TOPICS: Record<string, { title: string; lede: string; label: string; hint: string }> = {
+  automation: {
+    title: 'Tell me what broke.',
+    lede: 'Three lines are enough. No passwords and no keys, please: I never need them to read a problem.',
+    label: 'What should it do, and what does it do instead?',
+    hint: 'It should add every form lead to our sheet. Since Monday some are missing and nothing tells us. It runs on Make.',
+  },
+  notion: {
+    title: 'Tell me what looks off.',
+    lede: 'Three lines are enough. A page you do not trust, or a number that never matches.',
+    label: 'What is your Notion for, and what do you not trust in it?',
+    hint: 'It runs our client projects. The invoice total never matches the bank.',
+  },
+  inbox: {
+    title: 'Tell me what fills your morning.',
+    lede: 'Three lines are enough: what lands in your inbox, and what only you should decide.',
+    label: 'What fills your morning, and what should only you decide?',
+    hint: 'About 80 emails a day. I want to see investors and money. Everything else can come to me as a short list.',
+  },
+}
+
 export default function ContactGrid() {
+  const [params] = useSearchParams()
+  const topic = TOPICS[params.get('about') ?? '']
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   // Bumped on every failed submit so the shake replays even if the same
   // error is already showing.
@@ -65,10 +90,10 @@ export default function ContactGrid() {
       <header className="pgrid__head">
         <span className="pgrid__eyebrow">FAQs / Contact</span>
         <h1 className="pgrid__title" id="contact-title">
-          Tell me what is slowing your week down.
+          {topic?.title ?? 'Tell me what is slowing your week down.'}
         </h1>
         <p className="pgrid__lede">
-          Write a few lines about your business and the tool you are stuck in, or book a 30-minute call straight away.
+          {topic?.lede ?? 'Write a few lines about your business and the tool you are stuck in, or book a 30-minute call straight away.'}
         </p>
       </header>
 
@@ -178,12 +203,12 @@ export default function ContactGrid() {
               </label>
 
               <label className="cgrid__field cgrid__field--grow">
-                <span className="cgrid__label">Tell me more about your business</span>
+                <span className="cgrid__label">{topic?.label ?? 'Tell me more about your business'}</span>
                 <textarea
                   name="message"
                   required
                   maxLength={MAX_MESSAGE}
-                  placeholder="What do you need help with? What are you working with today?"
+                  placeholder={topic?.hint ?? 'What do you need help with? What are you working with today?'}
                 />
               </label>
 

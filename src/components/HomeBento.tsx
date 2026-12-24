@@ -13,6 +13,7 @@ import {
   EnvelopeSimple,
   FileText,
   SealCheck,
+  Wrench,
 } from '@/components/slab'
 import { systems, breakPoints } from '@/data/systems'
 import { profile } from '@/data/profile'
@@ -32,6 +33,7 @@ const OFFERS = [
   { Icon: MagnifyingGlass, title: 'Workspace audits', note: 'Dead links, wrong totals, missing steps' },
   { Icon: EnvelopeSimple, title: 'Inbox and calendar', note: 'Executive support, owned end to end' },
   { Icon: FileText, title: 'Docs and handover', note: 'Policies, SOPs, handover notes' },
+  { Icon: Wrench, title: 'Automation repair', note: 'Make and n8n, fixed and tested' },
 ] as const
 
 const CLIENTS = [
@@ -139,7 +141,7 @@ export default function HomeBento() {
         </div>
       </Link>
 
-      {/* Services: the five offers as a compact index. */}
+      {/* Services: the six offers as a compact index. */}
       <Link to="/services" className="bento__card bento__card--services">
         <CardHead Icon={Stack} title="Services" desc="Notion systems, executive support and automation repair." />
         <ul className="bento__media bento__offers" role="list">

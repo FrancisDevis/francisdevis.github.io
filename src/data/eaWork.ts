@@ -27,6 +27,16 @@ export type EaWork = {
 
 export const eaWork: EaWork[] = [
   {
+    id: '01',
+    // REAL client work. Opens its own page since 23 Dec 2026 (FounderInboxCase.tsx).
+    url: '/projects/founder-inbox',
+    thumb: '/case/founder-inbox/thumb.jpg',
+    kind: 'Inbox management',
+    title: 'About 6,000 emails, sorted by hand in four days',
+    caption:
+      'Nothing deleted. 4,879 filed to one label, Read Later, so what needed action stood out under Urgent and Follow-Up. The inbox was checked every day while I worked with her.',
+  },
+  {
     // REAL client work, added 8 Oct 2026. Text his; title and second sentence softened 8 Oct to match his report ("may be the reason").
     id: '13',
     image: '/ea/13.jpg',
@@ -45,16 +55,6 @@ export const eaWork: EaWork[] = [
     title: 'Flagged an invoice that did not match the trip',
     caption:
       "While I merged a contractor's invoices, Claude flagged that his daily rate covered 20 days but the trip budget assumed 26 to 32. I asked the founder before merging. Her answer: no car hire on the weekends.",
-  },
-  {
-    id: '01',
-    // REAL client work. Opens its own page since 23 Dec 2026 (FounderInboxCase.tsx).
-    url: '/projects/founder-inbox',
-    thumb: '/case/founder-inbox/thumb.jpg',
-    kind: 'Inbox management',
-    title: 'About 6,000 emails, sorted by hand in four days',
-    caption:
-      'Nothing deleted. 4,879 filed to one label, Read Later, so what needed action stood out under Urgent and Follow-Up. The inbox was checked every day while I worked with her.',
   },
   {
     id: '06',

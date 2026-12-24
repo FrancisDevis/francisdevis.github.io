@@ -9,6 +9,7 @@
 // (its headline and lede, word for word). Image: 1200 x 627 in public/og/.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 const SITE = 'https://francisdevis.github.io'
 const DIST = join(process.cwd(), 'dist')
@@ -156,6 +157,24 @@ const PLAIN = [
 // parent gets its own copy of the app too (unchanged homepage tags).
 const PARENTS = ['/projects', '/services', '/testimonials', '/about', '/contact']
 
+// Every page's own words (scripts/prerender.tsx, built just before this runs). The app clears #root when it
+// starts, and the box is a hidden 1px until then; with JavaScript off, the <noscript> rule shows it.
+const { prerender } = await import(pathToFileURL(join(process.cwd(), 'node_modules/.prerender/prerender.js')).href)
+const TEXT = prerender()
+const EMPTY = '<div id="root"></div>'
+const used = new Set()
+function withText(html, path) {
+  if (!TEXT[path]) throw new Error(`og-pages: no text for ${path}. Add it to PAGES in scripts/prerender.tsx`)
+  if (!html.includes(EMPTY)) throw new Error('og-pages: empty #root not found in dist/index.html')
+  used.add(path)
+  return html.replace(
+    EMPTY,
+    () =>
+      `<noscript><style>#words{position:static!important;width:auto!important;height:auto!important;clip-path:none!important;max-width:70ch;margin:24px auto;padding:0 16px}</style></noscript>` +
+      `<div id="root"><div id="words" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">${TEXT[path]}</div></div>`,
+  )
+}
+
 const base = readFileSync(join(DIST, 'index.html'), 'utf8')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -172,7 +191,7 @@ function write(path, html) {
   }
 }
 
-for (const p of PARENTS) write(p, base)
+for (const p of PARENTS) write(p, withText(base, p))
 
 for (const p of PAGES) {
   const url = SITE + p.path
@@ -190,7 +209,7 @@ for (const p of PAGES) {
     `<meta property="og:image" content="${SITE}${p.image}" />\n    <meta property="og:image:alt" content="${esc(p.imageAlt)}" />`,
     'og:image',
   )
-  write(p.path, h)
+  write(p.path, withText(h, p.path))
 }
 
 for (const [path, title] of PLAIN) {
@@ -198,7 +217,11 @@ for (const [path, title] of PLAIN) {
   h = swap(h, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${SITE + path}" />`, 'canonical')
   h = swap(h, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(title)}" />`, 'og:title')
   h = swap(h, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${SITE + path}" />`, 'og:url')
-  write(path, h)
+  write(path, withText(h, path))
 }
 
-console.log(`og-pages: ${PAGES.length} page(s) with their own tags, ${PARENTS.length} parent copy(ies)`)
+writeFileSync(join(DIST, 'index.html'), withText(base, '/'))
+const missed = Object.keys(TEXT).filter((p) => !used.has(p))
+if (missed.length) throw new Error(`og-pages: these pages have text but no HTML file: ${missed.join(', ')}`)
+
+console.log(`og-pages: ${PAGES.length} page(s) with their own tags, ${PARENTS.length} parent copy(ies), ${used.size} page(s) readable without JavaScript`)

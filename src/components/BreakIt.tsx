@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from '@/components/slab'
 import { BOOKING_URL } from '@/data/profile'
@@ -220,8 +220,12 @@ export default function BreakIt() {
 
       <div className="brk__out">
         <div className="brk__result">
-          <h4>{scene.title}</h4>
-          <p>{scene.text}</p>
+          {(typeof window === 'undefined' ? SCENES : [scene]).map((s) => (
+            <Fragment key={s.id}>
+              <h4>{s.title}</h4>
+              <p>{s.text}</p>
+            </Fragment>
+          ))}
         </div>
         <div>
           <h4>Same question for your workflow</h4>
@@ -229,6 +233,10 @@ export default function BreakIt() {
           <p className="brk__links">
             <Link to="/projects/follow-up-keeper-v5">
               Read how it was built
+              <ArrowRight size={13} weight="bold" aria-hidden="true" />
+            </Link>
+            <Link to="/contact?about=automation">
+              Tell me what broke
               <ArrowRight size={13} weight="bold" aria-hidden="true" />
             </Link>
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">

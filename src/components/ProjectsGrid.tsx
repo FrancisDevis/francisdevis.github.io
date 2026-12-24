@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, ArrowRight } from '@/components/slab'
 import { systems, type NotionSystem } from '@/data/systems'
@@ -7,7 +7,8 @@ import type { Funnel } from '@/data/funnels'
 import { useIsPhone } from '@/hooks/useMediaQuery'
 import AutoFlow from './AutoFlow'
 import BreakIt from './BreakIt'
-import EaBackdrop from './EaBackdrop'
+import FindTheFault from './FindTheFault'
+import MorningInbox from './MorningInbox'
 import NotionSketch from './NotionSketch'
 import { BOOKING_URL } from '@/data/profile'
 
@@ -69,6 +70,16 @@ function SystemCard({ s }: { s: NotionSystem }) {
   )
 }
 
+/** Phones only: the cards sit a few screens down, under the lane's opener, so this jumps to them. */
+function LaneJump({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <button type="button" className="autojump" onClick={() => document.getElementById(to)?.scrollIntoView({ block: 'start' })}>
+      {children}
+      <ArrowRight size={13} weight="bold" aria-hidden="true" />
+    </button>
+  )
+}
+
 /** Executive support in two groups: real client work first, then the labelled sample builds. */
 const EA_GROUPS = [
   {
@@ -107,7 +118,7 @@ type LaneId = 'ea' | 'notion' | 'auto'
 const LANES: { id: LaneId; label: string }[] = [
   { id: 'ea', label: 'Executive support' },
   { id: 'notion', label: 'Notion systems' },
-  { id: 'auto', label: 'Automation' },
+  { id: 'auto', label: 'AI automation' },
 ]
 
 /**
@@ -184,11 +195,12 @@ export default function ProjectsGrid() {
 
         {active === 'ea' && (
         <div className="ealane">
-          <EaBackdrop />
         <h2 className="lane__title" id="lane-ea">Executive support</h2>
-        {EA_GROUPS.map(({ heading, note, list }) => (
+        <LaneJump to="ea-real">Real work</LaneJump>
+        <MorningInbox />
+        {EA_GROUPS.map(({ heading, note, list }, g) => (
           <div key={heading}>
-            <h3 className="lane__group">{heading}</h3>
+            <h3 className="lane__group" id={g === 0 ? 'ea-real' : undefined}>{heading}</h3>
             <p className="sysnote">{note}</p>
             <ul className="sysgrid" role="list">
               {(short(heading, list.length) ? list.slice(0, 4) : list).map((w) => {
@@ -210,7 +222,7 @@ export default function ProjectsGrid() {
                   </>
                 )
                 return (
-                  <li key={w.id}>
+                  <li key={w.id} className={w.id === '01' ? 'sysgrid__lead' : undefined}>
                     {w.url ? (
                       <Link className="syscard eacard" to={w.url}>
                         {inner}
@@ -237,6 +249,8 @@ export default function ProjectsGrid() {
         {active === 'notion' && (
         <div className="nlane">
         <h2 className="lane__title" id="lane-notion">Notion systems</h2>
+        <LaneJump to="notion-systems">See all {notion.length} systems</LaneJump>
+        <FindTheFault />
         <div className="nproof">
           <h3 className="lane__group">Delivered for a real client</h3>
           <p className="sysnote">
@@ -256,7 +270,7 @@ export default function ProjectsGrid() {
             <ArrowRight size={13} weight="bold" aria-hidden="true" />
           </Link>
         </div>
-        <h3 className="lane__group">Sample systems you can open</h3>
+        <h3 className="lane__group" id="notion-systems">Sample systems you can open</h3>
         <p className="sysnote">
           Demonstration systems I built from an empty page. The businesses and all the data are invented, so you can
           click anything.
@@ -287,16 +301,8 @@ export default function ProjectsGrid() {
 
         {active === 'auto' && (
         <div className="autolane">
-        <h2 className="lane__title" id="lane-auto">Automation</h2>
-        {/* Phones: the cards sit about three screens down, so this jumps to them. */}
-        <button
-          type="button"
-          className="autojump"
-          onClick={() => document.getElementById('auto-builds')?.scrollIntoView({ block: 'start' })}
-        >
-          See all {automation.length} builds
-          <ArrowRight size={13} weight="bold" aria-hidden="true" />
-        </button>
+        <h2 className="lane__title" id="lane-auto">AI automation</h2>
+        <LaneJump to="auto-builds">See all {automation.length} builds</LaneJump>
         <BreakIt />
         <ul className="nproof__tiles autoproof" role="list">
           {AUTO_PROOF.map((t) => (

@@ -47,7 +47,7 @@ export const profile: Profile = {
   name: 'Francis Rowenn Devis',
   firstName: 'Francis',
   handle: '@francisrowenndevis',
-  role: 'Executive VA · Notion · Automation',
+  role: 'Executive VA · Notion · AI automation',
   avatarSrc: '/francis-avatar.webp',
   verifiedLabel: 'Identity verified on Upwork',
   email: 'francisrowennd@gmail.com',
