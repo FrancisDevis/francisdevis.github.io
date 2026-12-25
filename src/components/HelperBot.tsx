@@ -11,6 +11,7 @@ import type { makeHelper } from '@/lib/helperScene'
  * - He waits, waves once and never interrupts. "Need help?" turns him on; the same switch turns him off; "Hide" puts him away.
  * - On, from 1340 px up, he gets his own strip on the right: the page moves over, so he covers nothing (Francis, 25 Dec).
  *   Narrower laptops have no room for a strip: there he stands on top and moves out of the way.
+ * - After 15 seconds he offers help once per visit, on a laptop, without opening anything (Francis, 25 Dec).
  * - A question stays until it is answered. Pointing does not wipe it.
  * - He stays on case studies and beside the picture popups.
  * - On: he asks what the visitor is looking for, then explains whatever they point at (src/data/helper.ts, fixed lines).
@@ -20,6 +21,10 @@ import type { makeHelper } from '@/lib/helperScene'
 type Bot = ReturnType<typeof makeHelper>
 type Btn = { label: string; run: () => void }
 const KEY = 'helper'
+/** He has offered once, or the visitor has already used him: no second offer this visit. */
+const ASKED = 'helper-asked'
+const ASK_AFTER = 15000
+const ASK_FOR = 9000
 const saved = () => {
   try {
     return sessionStorage.getItem(KEY)
@@ -391,6 +396,42 @@ export default function HelperBot() {
       })),
     )
 
+  // The one offer. It counts only time the visitor is looking, and waits while a popup or a text box is in use.
+  const [asks, setAsks] = useState(false)
+  const met = useRef(false)
+  const done = useCallback(() => {
+    met.current = true
+    setAsks(false)
+    try {
+      sessionStorage.setItem(ASKED, '1')
+    } catch {
+      /* private mode: it holds for this page */
+    }
+  }, [])
+  const seen = useRef(0)
+  useEffect(() => {
+    if (on || hid) return done()
+    try {
+      if (sessionStorage.getItem(ASKED)) met.current = true
+    } catch {
+      /* private mode */
+    }
+    if (met.current || !here || small) return setAsks(false)
+    const t = window.setInterval(() => {
+      if (document.hidden || document.querySelector('dialog[open]') || document.activeElement?.matches('input, textarea') || document.documentElement.classList.contains('is-intro')) return
+      seen.current += 500
+      if (seen.current === ASK_AFTER) {
+        setAsks(true)
+        mode('wave')
+      }
+      if (seen.current >= ASK_AFTER + ASK_FOR) {
+        clearInterval(t)
+        done()
+      }
+    }, 500)
+    return () => clearInterval(t)
+  }, [on, hid, here, small, done, mode])
+
   const turn = (v: boolean) => {
     setOn(v)
     clearInterval(seek.current)
@@ -525,7 +566,7 @@ export default function HelperBot() {
   if (!here) return null
   let left = shown
   return (
-    <div className={`helper${on ? ' is-on' : ''}${hid ? ' is-hid' : ''}${small ? ' is-small' : ''}${above ? ' is-above' : ''}${across ? ' is-across' : ''}${room ? ' is-room' : ''}${popup ? ' is-beside' : ''}`} style={across ? { left: across.left } : undefined} ref={root} data-lenis-prevent>
+    <div className={`helper${on ? ' is-on' : ''}${hid ? ' is-hid' : ''}${small ? ' is-small' : ''}${above ? ' is-above' : ''}${across ? ' is-across' : ''}${room ? ' is-room' : ''}${popup ? ' is-beside' : ''}${asks && !on ? ' is-asking' : ''}`} style={across ? { left: across.left } : undefined} ref={root} data-lenis-prevent>
       {on && !hid && (
         <div className="helper__say" style={across ? { width: across.width } : undefined}>
           <div aria-hidden="true">
@@ -571,7 +612,7 @@ export default function HelperBot() {
             <>
               <button type="button" role="switch" aria-checked={on} onClick={() => turn(!on)}>
                 <i aria-hidden="true" />
-                {on ? 'Help is on' : 'Need help?'}
+                {on ? 'Help is on' : asks ? (pathname === '/projects' ? 'Want me to explain these projects?' : 'Not sure where to look? I can show you.') : 'Need help?'}
               </button>
               {(on || !small) && (
                 <button type="button" className="helper__hide" aria-label="Hide the helper" onClick={() => hide(true)}>

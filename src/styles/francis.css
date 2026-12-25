@@ -851,3 +851,30 @@ button.cgrid__book { border: 0; font-family: inherit; cursor: pointer; }
 @media (min-width: 1660px) and (max-width: 1799px) {
   .helper-room .shell__panel[data-fixed='true'] > * { zoom: 0.88; --hz: 0.88; }
 }
+
+/* ---------- Night mode: what the colour switch got wrong (25 Dec, his "too dark or is it just me?") ---------- */
+/* These boxes use --navy as their ground. At night --navy turns off-white, so white text sat on a white box. */
+[data-theme='dark'] .tquote,
+[data-theme='dark'] .hproof__stage--quote { background-color: #263657; color: #F2F4F9; }
+[data-theme='dark'] .hproof__stage--quote { background-image: radial-gradient(120% 90% at 0% 0%, rgba(255, 122, 26, 0.18), transparent 55%); }
+/* Each card's own colour is a dark one: lighter at night. */
+[data-theme='dark'] .syscard__kind,
+[data-theme='dark'] .syscard__go { color: color-mix(in srgb, var(--tint) 42%, #fff); }
+[data-theme='dark'] .eacard .syscard__kind,
+[data-theme='dark'] .eacard .syscard__go { color: var(--orange-ink); }
+[data-theme='dark'] .aflow__fail { color: #FFB4AE; }
+
+/* ---------- The helper asks once (25 Dec, his idea) ----------
+   After 15 seconds he waves and his button says what he can do, for 9 seconds, once per visit.
+   The button grows along the empty strip under the page, so it covers nothing. Laptop only. */
+@media (min-width: 1100px) {
+  .helper.is-asking .helper__ctl { background: #2456C7; color: #fff; box-shadow: 0 6px 18px -6px rgba(6, 12, 26, 0.5); animation: ask-in 0.35s var(--ease-out); }
+  .helper.is-asking .helper__ctl button:hover { background: rgba(255, 255, 255, 0.16); }
+  .helper.is-asking .helper__ctl i { background: rgba(255, 255, 255, 0.4); }
+  .helper.is-asking .helper__bot { animation: ask-hop 0.55s var(--ease-out) 2; transform-origin: 50% 100%; }
+}
+@keyframes ask-in { from { transform: translateX(24px); opacity: 0; } }
+@keyframes ask-hop { 0%, 100% { transform: none; } 45% { transform: translateY(-9px); } }
+@media (prefers-reduced-motion: reduce) { .helper.is-asking .helper__ctl, .helper.is-asking .helper__bot { animation: none; } }
+[data-theme='dark'] .cs__break-t span { color: #FFB4AE; }
+[data-theme='dark'] .cs__break-g strong { color: #6FD69B; }
