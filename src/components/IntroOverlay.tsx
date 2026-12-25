@@ -71,6 +71,8 @@ const shouldRun =
   typeof window !== 'undefined' &&
   !seen &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+  // Laptops only since 26 Dec 2026: on a phone the headline came last, after about four seconds.
+  window.matchMedia('(min-width: 1100px)').matches &&
   window.location.pathname === '/'
 
 // Two classes, because the page and the headline are handed back at different

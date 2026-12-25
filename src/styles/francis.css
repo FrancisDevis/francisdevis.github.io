@@ -892,3 +892,16 @@ button.cgrid__book { border: 0; font-family: inherit; cursor: pointer; }
 .cs__topbook { width: fit-content; margin-top: 14px; }
 @media (min-width: 1100px) { .cs__book.cs__topbook { display: none; } }
 @media (max-width: 700px) { .sans { padding: 20px 18px; } .sans__grid { grid-template-columns: 1fr; } }
+
+/* ---------- The robot's button on phones (26 Dec 2026): his face in a small circle, so it covers fewer words ----------
+   The words "Need help?" stay in the button for screen readers. */
+@media (max-width: 1099px) {
+  .helper:not(.is-on):not(.is-hid) .helper__ctl { padding: 0; margin: 0; }
+  .helper:not(.is-on):not(.is-hid) .helper__ctl button[role='switch'] { width: 48px; height: 48px; min-height: 48px; padding: 0; font-size: 0; background: url('/helper.webp') 50% 7% / 62px auto no-repeat; }
+}
+.brk + .lane__group { margin-top: 26px; }
+
+/* ---------- Small coloured text by day (26 Dec 2026): orange was 2.6:1 and green 3.4:1 on white, the floor is 4.5:1 ---------- */
+:root:not([data-theme='dark']) .cs :is(.cs__n, .cs__toc button span, .cs__list a, .cs__facts dd a, .cs__sec > p a) { color: var(--orange-ink); }
+:root:not([data-theme='dark']) .cs__break-g strong { color: #1F7A50; }
+:root:not([data-theme='dark']) .syscard:not(.eacard) :is(.syscard__kind, .syscard__go) { color: color-mix(in srgb, var(--tint) 78%, #000); }

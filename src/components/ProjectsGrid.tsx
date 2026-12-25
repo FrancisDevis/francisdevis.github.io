@@ -170,11 +170,12 @@ export default function ProjectsGrid() {
       <header className="pgrid__head">
         <span className="pgrid__eyebrow">Projects</span>
         <h1 className="pgrid__title" id="projects-title">
-          Client work and live systems. Open any of them.
+          {active === 'auto' ? 'Your automation says it worked. Did\u00a0it?' : 'Client work and live systems. Open any of them.'}
         </h1>
         <p className="pgrid__lede">
-          Real client work comes first. Samples are marked as samples, and each one comes with a guide to run it and a list
-          of how it breaks.
+          {active === 'auto'
+            ? 'I repair automations in Make and n8n: I find what fails quietly, fix it, and add an alert so you hear about it next time. The builds below are samples, each one broken on purpose to test it.'
+            : 'Real client work comes first. Samples are marked as samples, and each one comes with a guide to run it and a list of how it breaks.'}
         </p>
       </header>
 
@@ -306,15 +307,6 @@ export default function ProjectsGrid() {
         <h2 className="lane__title" id="lane-auto">AI automation</h2>
         <LaneJump to="auto-builds">See all {automation.length} builds</LaneJump>
         <BreakIt />
-        <QuietLeadCost />
-        <ul className="nproof__tiles autoproof" role="list">
-          {AUTO_PROOF.map((t) => (
-            <li key={t.label} className="nproof__tile">
-              <span className="nproof__n">{t.n}</span>
-              <span className="nproof__label">{t.label}</span>
-            </li>
-          ))}
-        </ul>
         <h3 className="lane__group" id="auto-builds">Four builds you can open</h3>
         <p className="sysnote">Sample builds, labelled as samples. Every screenshot in them comes from a real run.</p>
         {/* 11 Dec 2026: newest build first (v5, then v4), the live contact-form panel after the cards. */}
@@ -323,7 +315,16 @@ export default function ProjectsGrid() {
             <SystemCard key={s.id} s={s} />
           ))}
         </ul>
+        <ul className="nproof__tiles autoproof" role="list">
+          {AUTO_PROOF.map((t) => (
+            <li key={t.label} className="nproof__tile">
+              <span className="nproof__n">{t.n}</span>
+              <span className="nproof__label">{t.label}</span>
+            </li>
+          ))}
+        </ul>
         <AutoFlow />
+        <QuietLeadCost />
         </div>
         )}
 

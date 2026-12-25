@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from '@/components/slab'
 import { BOOKING_PATH } from '@/data/profile'
-import { useIsPhone } from '@/hooks/useMediaQuery'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 
 /**
  * BreakIt - the Automation lane's opener (25 Dec 2026, his "yes"). The buyer picks a failure
@@ -108,7 +108,7 @@ const wirePath = ([x, y]: [number, number], [X, Y]: [number, number]) =>
   x === X || y === Y ? `M${x} ${y}L${X} ${Y}` : `M${x} ${y}C${x} ${y + 105} ${X - 80} ${Y} ${X} ${Y}`
 
 export default function BreakIt() {
-  const phone = useIsPhone()
+  const phone = useMediaQuery('(max-width: 760px)') // the same width as the styles: a tablet gets the wide drawing
   const [pick, setPick] = useState(2)
   const [round, setRound] = useState(0)
   /** How many steps have played; steps.length + 1 = the phone has its message too. */
