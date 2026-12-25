@@ -13,7 +13,7 @@ export const FAQS: QA[] = [
   },
   {
     q: 'Can I see your work first?',
-    a: 'Yes. The Projects page shows seven executive support jobs I did for a real client, with private details covered. Next to them are nine executive support sample builds in Google Sheets and Google Calendar, nine Notion systems and four tested automations. All but two run on invented businesses: the website audit, and the lead catcher on this site’s contact form. The travel check uses real fares, as seen on the day. Click anything you like.',
+    a: 'Yes. The Projects page shows ten executive support jobs I did for a real client, with private details covered. Next to them are nine executive support sample builds in Google Sheets and Google Calendar, nine Notion systems and four tested automations. All but two run on invented businesses: the website audit, and the lead catcher on this site’s contact form. The travel check uses real fares, as seen on the day. Click anything you like.',
   },
   {
     q: 'How do you price?',

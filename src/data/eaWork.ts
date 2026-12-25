@@ -70,6 +70,36 @@ export const eaWork: EaWork[] = [
       'Rest blocked overnight, buffers and recaps around meetings. Left: the founder’s written brief. Right: the calendar I built from it, private titles removed. The full system version is in the sample builds below.',
   },
   {
+    id: '04',
+    // 26 Dec 2026: the founder's request, then the June folder. Document previews stay fully covered.
+    image: '/ea/04f.jpg',
+    thumb: '/ea/thumb-04c.jpg',
+    kind: 'Daily reporting',
+    title: 'End of day, every day, filed by month',
+    caption: 'The same three parts every time: done, in progress, and flagged for her attention.',
+  },
+  {
+    id: '03',
+    // 26 Dec 2026: the 13 folders, then inside SOPs & Processes. The document preview stays fully covered.
+    image: '/ea/03c.jpg',
+    thumb: '/ea/thumb-03c.jpg',
+    kind: 'Filing',
+    title: 'Thirteen folders, one place to look',
+    caption: 'Named for what someone goes looking for, so a new hire can find a file without asking.',
+  },
+  {
+    id: '10',
+    // 26 Dec 2026: document previews and candidate names stay fully covered.
+    // 25 Dec 2026 (EA chat): AI drafted the post from the founder's brief; whether anyone was hired is not known. The painted
+    // line "shortlisted a hire, end to end" came off. Never say someone was hired.
+    image: '/ea/10d.jpg',
+    thumb: '/ea/thumb-10c.jpg',
+    kind: 'Hiring support',
+    title: 'Hiring support, job post to shortlist',
+    caption:
+      'Job post drafted with AI, applicants summarised into a shortlist with my recommendation, and interview questions for each one. Candidate names redacted.',
+  },
+  {
     // REAL client work. Image rebuilt 7 Oct 2026 as a summary of his original sheet:
     // same six tools, prices and discounts, nothing added. Original screenshot: 11.jpg.
     id: '11',
