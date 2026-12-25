@@ -1,4 +1,5 @@
 import { eaWork } from './eaWork'
+import { systems } from './systems'
 
 /**
  * What the helper says (25 Dec 2026). Fixed lines only, no live AI: he can never say something Francis has not approved.
@@ -54,6 +55,25 @@ const SERVICES: Record<string, string> = {
   'Automation repair': 'He looks for the runs that say Success when something failed.',
 }
 
+/** The parts of a case study page, by their id. */
+export const PARTS: Record<string, string> = {
+  'cs-does': 'What it does, in plain words.',
+  'cs-why': 'Why he built it this way.',
+  'cs-outcome': 'What changes for the owner.',
+  'cs-run': 'How to run it, step by step.',
+  'cs-breaks': 'What can go wrong, and the guard on each.',
+  'cs-broke': 'How it broke while he built it, and the fix for each.',
+  'cs-found': 'The quiet failure Claude flagged, and the alarm Francis built for it.',
+  'cs-proof': 'Screenshots, so you can check it yourself.',
+  'cs-limits': 'What it can’t do. He writes the limits down on purpose.',
+  'cs-try': 'You can try it. A message on the contact page goes through this system.',
+  'cs-mess': 'What the inbox looked like before.',
+  'cs-how': 'How he sorted it, step by step.',
+  'cs-who': 'What he decided, and what he left to the founder.',
+  'cs-day': 'What a normal day looked like.',
+  'cs-result': 'What was different at the end.',
+}
+
 type Say = string | ((el: Element) => string | undefined)
 const text = (el: Element, sel: string) => el.querySelector(sel)?.textContent?.trim() ?? ''
 const byHref = (m: Record<string, string>) => (el: Element) => m[el.getAttribute('href') ?? '']
@@ -100,6 +120,8 @@ export const PLACES: [selector: string, say: Say][] = [
   ['.agrid__cap', 'What he does most, with the tools he uses for it.'],
   ['.agrid__cell', 'His certificate, his hours and his LinkedIn recommendations.'],
   ['.agrid__portrait', 'That is Francis. The real one.'],
+  // Case study pages
+  ['.cs__sec', (el) => PARTS[el.id]],
 ]
 
 export const PAGES: Record<string, string> = {
@@ -111,12 +133,15 @@ export const PAGES: Record<string, string> = {
   '/contact': 'Last stop. Write to him, or pick a time on his calendar.',
 }
 
+/** Leaves the question and lets the visitor point at things. A question stays up until it is answered (Francis, 25 Dec). */
+export const POINT = 'I’ll just point at things'
+
 export const CHOICES: { label: string; to?: string; find?: string }[] = [
   { label: 'My inbox is out of control', to: '/projects?lane=ea', find: '.morn' },
   { label: 'My Notion is a mess', to: '/projects?lane=notion', find: '.fault' },
   { label: 'An automation quietly breaks', to: '/projects?lane=auto', find: '.brk' },
   { label: 'I want to talk to Francis', to: '/contact?book=1' },
-  { label: 'Just looking around' },
+  { label: POINT },
 ]
 
 /** The small line above each explanation, so nobody takes a sample for client work (EA chat, 25 Dec). Read off the card itself. */
@@ -169,15 +194,37 @@ export const LIGHT: Record<string, [string, string]> = {
 export const HONEST = 'I’m a guide with fixed answers, not live AI.'
 
 export type Line = { label?: string; text: string }
+type Told = { tag?: string; light?: [number, number]; lines: Line[] }
+/** Everything he says about one project, by its card title. */
+export function about(title: string): Told | null {
+  const c = CARDS[title]
+  if (!c) return null
+  const l = LIGHT[title]
+  return {
+    tag: tag(title),
+    light: l && [c[0].length + c[1].indexOf(l[0]), c[0].length + c[1].indexOf(l[1])],
+    lines: [
+      { label: 'What it does', text: c[0] },
+      { label: 'What Francis did', text: c[1] },
+    ],
+  }
+}
+
+/** The project a page belongs to (its case study or its runbook), and the lane it sits in. */
+export function projectAt(path: string): { title: string; url: string; lane: 'ea' | 'auto'; guide: boolean } | null {
+  const url = path.replace(/\/runbook\/?$/, '').replace(/\/$/, '')
+  const w = eaWork.find((x) => x.url === url)
+  const s = w ? undefined : systems.find((x) => x.url === url)
+  const hit = w ?? s
+  return hit ? { title: hit.title, url, lane: w ? 'ea' : 'auto', guide: /\/runbook\/?$/.test(path) } : null
+}
+
 /** Finds what the pointer is on, and what to say about it. */
-export function explain(from: Element): { el: Element; tag?: string; light?: [number, number]; lines: Line[] } | null {
+export function explain(from: Element): ({ el: Element } & Told) | null {
   const card = from.closest('.syscard')
   if (card) {
-    const title = text(card, '.syscard__title')
-    const c = CARDS[title]
-    const l = LIGHT[title]
-    const light: [number, number] | undefined = c && l ? [c[0].length + c[1].indexOf(l[0]), c[0].length + c[1].indexOf(l[1])] : undefined
-    return c ? { el: card, tag: tag(title), light, lines: [{ label: 'What it does', text: c[0] }, { label: 'What Francis did', text: c[1] }] } : null
+    const t = about(text(card, '.syscard__title'))
+    return t && { el: card, ...t }
   }
   for (let e: Element | null = from; e && e.id !== 'root'; e = e.parentElement) {
     for (const [sel, say] of PLACES) {

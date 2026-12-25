@@ -816,3 +816,37 @@ button.cgrid__book { border: 0; font-family: inherit; cursor: pointer; }
   .is-across .helper__bot { margin-bottom: 44px; animation: morn-in 0.35s var(--ease-out) both; }
 }
 @media (prefers-reduced-motion: reduce) { .is-across .helper__bot { animation: none; } }
+
+/* ---------- The helper gets his own room (25 Dec, his notes after the first live look) ---------- */
+/* The picture is wider than he is, so a stretched arm is never cut. Same scale, same centre. */
+.helper__bot canvas { left: -30%; width: 160%; pointer-events: none; }
+@media (min-width: 1100px) {
+  /* Waiting: small, and in the page's empty right margin. */
+  .helper:not(.is-on) { right: 0; bottom: 2px; }
+  .helper:not(.is-on) .helper__me { align-items: flex-end; }
+  .helper:not(.is-on) .helper__bot { width: 80px; margin-right: -9px; }
+  .helper:not(.is-on) .helper__ctl { padding: 1px 2px; margin-right: 6px; }
+  .helper:not(.is-on) .helper__ctl button { min-height: 24px; padding: 1px 8px; font-size: 12.5px; }
+  .helper:not(.is-on) .helper__ctl .helper__hide { padding: 0; width: 24px; justify-content: center; font-size: 17px; line-height: 1; }
+}
+/* Help is on and there is room: the page moves over, and everything of his stays in the strip. */
+.helper-room .shell__panel { margin-right: 238px; }
+.helper.is-room { right: 12px; bottom: 10px; width: 218px; flex-direction: column; align-items: stretch; }
+.is-room .helper__bot { width: 164px; }
+.is-room .helper__say { width: auto; margin: 0 0 4px; padding: 14px; border-radius: 18px; max-height: calc(100dvh - 276px); overflow-y: auto; scrollbar-width: thin; }
+.is-room .helper__say p { font-size: 14.5px; }
+.is-room .helper__say .helper__tag { font-size: 13px; }
+.is-room .helper__btns button { width: 100%; }
+/* Beside a picture popup: he is above it, but only the popup can be clicked, so his buttons step out. */
+.helper[popover] { inset: auto 12px 10px auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
+.is-beside .helper__btns { display: none; }
+.is-beside .helper__ctl { visibility: hidden; }
+.helper-room dialog[open] { margin-right: 250px; margin-left: auto; max-width: calc(100vw - 290px); }
+/* Home, Testimonials and About never scroll, so a narrower page would push their text into each other.
+   There the whole page gets a little smaller instead. The other pages scroll and just reflow. */
+@media (min-width: 1340px) and (max-width: 1659px) {
+  .helper-room .shell__panel[data-fixed='true'] > * { zoom: 0.8; }
+}
+@media (min-width: 1660px) and (max-width: 1799px) {
+  .helper-room .shell__panel[data-fixed='true'] > * { zoom: 0.88; }
+}

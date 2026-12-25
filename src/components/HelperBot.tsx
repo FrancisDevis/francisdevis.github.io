@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { NOTION_ASK, NOTION_CHOICES, AUTO_ASK, AUTO_CHOICES, CHOICES, HONEST, EA_ASK, EA_CHOICES, PAGES, explain, type Line } from '@/data/helper'
-import { useIsPhone } from '@/hooks/useMediaQuery'
+import { POINT, about, projectAt, NOTION_ASK, NOTION_CHOICES, AUTO_ASK, AUTO_CHOICES, CHOICES, HONEST, EA_ASK, EA_CHOICES, PAGES, explain, type Line } from '@/data/helper'
+import { useIsPhone, useMediaQuery } from '@/hooks/useMediaQuery'
 import { motionReduced, A11Y_EVENT } from '@/lib/a11y'
 import { getPerfTier, PERF_TIER_EVENT } from '@/lib/perf'
 import type { makeHelper } from '@/lib/helperScene'
@@ -9,6 +9,10 @@ import type { makeHelper } from '@/lib/helperScene'
 /**
  * The helper (Francis's idea, 25 Dec 2026). A layer on top of the site: no page changed to make room for him.
  * - He waits, waves once and never interrupts. "Need help?" turns him on; the same switch turns him off; "Hide" puts him away.
+ * - On, from 1340 px up, he gets his own strip on the right: the page moves over, so he covers nothing (Francis, 25 Dec).
+ *   Narrower laptops have no room for a strip: there he stands on top and moves out of the way.
+ * - A question stays until it is answered. Pointing does not wipe it.
+ * - He stays on case studies and beside the picture popups.
  * - On: he asks what the visitor is looking for, then explains whatever they point at (src/data/helper.ts, fixed lines).
  * - A touch screen has no pointer: the first tap on a card explains it, the second opens it.
  * - Phones and the Contact page start with the small button only, so he never covers a card, the form or the calendar.
@@ -28,11 +32,13 @@ export default function HelperBot() {
   const { pathname, search } = useLocation()
   const navigate = useNavigate()
   const phone = useIsPhone()
-  const page = PAGES[pathname]
+  const project = projectAt(pathname)
+  const here = !!PAGES[pathname] || !!project
   /** Each lane has its own clothes. No lane in the address = Executive support. */
-  const lane = pathname === '/projects' ? (new URLSearchParams(search).get('lane') ?? 'ea') : ''
+  const lane = pathname === '/projects' ? (new URLSearchParams(search).get('lane') ?? 'ea') : (project?.lane ?? '')
   const outfit = lane === 'ea' || lane === 'auto' || lane === 'notion' ? lane : 'base'
-  const small = phone || pathname === '/contact'
+  const small = phone || pathname === '/contact' || !!project
+  const wide = useMediaQuery('(min-width: 1340px)')
 
   const [on, setOn] = useState(false)
   const [hid, setHid] = useState(() => saved() === 'hid')
@@ -53,14 +59,43 @@ export default function HelperBot() {
   const wave = useRef(0)
   const seek = useRef(0)
   const skipPage = useRef(false)
-  /** Where the mouse rested when he moved the page. Until it really moves, what slides under it is not a question. */
+  /** A question is up: nothing but an answer replaces it. */
+  const asking = useRef(false)
   /** After a guided jump, crossing other cards on the way to his buttons must not change the subject. */
   const guided = useRef(false)
+  /** Where the mouse rested when he moved the page. Until it really moves, what slides under it is not a question. */
   const rest = useRef<[number, number] | null>(null)
   const mouse = useRef<[number, number]>([0, 0])
 
   /** The robot itself is on screen (not only his button). */
-  const standing = !!page && !hid && (on || !small)
+  const standing = here && !hid && (on || !small)
+  /** His own strip beside the page. */
+  const room = on && here && !hid && wide && pathname !== '/contact'
+  useEffect(() => {
+    document.documentElement.classList.toggle('helper-room', room)
+    return () => document.documentElement.classList.remove('helper-room')
+  }, [room])
+
+  // A picture popup covers the whole page. The top layer puts him back beside it; his buttons wait until it closes.
+  const [popup, setPopup] = useState(false)
+  useEffect(() => {
+    if (!room) return setPopup(false)
+    const see = () => setPopup(!!document.querySelector('dialog[open]'))
+    const mo = new MutationObserver(see)
+    mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] })
+    see()
+    return () => mo.disconnect()
+  }, [room])
+  useEffect(() => {
+    const el = root.current
+    if (!popup || !el?.showPopover) return
+    el.setAttribute('popover', 'manual')
+    el.showPopover()
+    return () => {
+      if (el.matches(':popover-open')) el.hidePopover()
+      el.removeAttribute('popover')
+    }
+  }, [popup])
 
   useEffect(() => {
     const check = () => setCalm(matchMedia('(prefers-reduced-motion: reduce)').matches || motionReduced() || getPerfTier() === 'low')
@@ -151,7 +186,7 @@ export default function HelperBot() {
     target.current?.removeAttribute('data-helped')
     target.current = el
     // A ring around a card helps; a ring around half the page does not.
-    el?.setAttribute('data-helped', el.getBoundingClientRect().height < innerHeight * 0.62 ? '' : 'big')
+    el?.setAttribute('data-helped', el.getBoundingClientRect().height < innerHeight * 0.62 && !el.matches('.cs__sec') ? '' : 'big')
     if (!el) {
       setAbove(false)
       setAcross(null)
@@ -161,6 +196,7 @@ export default function HelperBot() {
   // The text types itself out; his mouth moves until it is done.
   const total = say.lines.reduce((n, l) => n + l.text.length, 0)
   const speak = useCallback((lines: Line[], btns: Btn[], tag?: string, light?: [number, number]) => {
+    asking.current = false
     setShown(0)
     setSay({ lines, btns, tag, light })
   }, [])
@@ -191,16 +227,16 @@ export default function HelperBot() {
       const cover = (x: number, y: number) => Math.max(0, Math.min(r.right, x + 390) - Math.max(r.left, x)) * Math.max(0, Math.min(r.bottom, y + 180) - Math.max(r.top, y))
       const guide = more.length > 0
       guided.current = guide
-      const hides = !phone && guide && r.right > W - 230 && r.bottom > H - 320
+      const hides = !phone && !wide && guide && r.right > W - 230 && r.bottom > H - 320
       const left = (document.querySelector('.shell__panel')?.getBoundingClientRect().left ?? 0) + 14
       setAcross(hides ? { left, width: Math.max(250, Math.min(390, r.left - left - 214)) } : null)
-      setAbove(!hides && cover(W - 406, H - 492) < cover(W - 606, H - 312))
+      setAbove(!wide && !hides && cover(W - 406, H - 492) < cover(W - 606, H - 312))
       mode(hides ? 'rest' : 'point')
       // Once he stands on the other side, he looks back at the card.
       if (hides) window.setTimeout(() => look(r.left + r.width / 2, r.top + Math.min(r.height / 2, 220)), 80)
       speak(lines, [...more, { label: 'Ask me again', run: () => askRef.current() }], tag, light)
     },
-    [look, mark, mode, speak, phone],
+    [look, mark, mode, speak, phone, wide],
   )
 
   const book: Btn = { label: 'Book a 30-min call', run: () => navigate('/contact?book=1') }
@@ -228,6 +264,8 @@ export default function HelperBot() {
 
   /** AI automation: straight to the part of the case study that shows the break and its guard. */
   const toPart = (page: string, part: string) => {
+    rest.current = [...mouse.current]
+    skipPage.current = true
     navigate(page)
     clearInterval(seek.current)
     let tries = 0
@@ -236,77 +274,101 @@ export default function HelperBot() {
       if (!el && ++tries < 40) return
       clearInterval(seek.current)
       // After the page has finished arriving (it resets its own scroll).
-      window.setTimeout(() => el?.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }), 450)
+      window.setTimeout(() => {
+        el?.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' })
+        const hit = el && explain(el)
+        if (hit) tell(hit.el, hit.lines)
+      }, 450)
     }, 100)
   }
 
   const askRef = useRef(() => {})
-  askRef.current = () => {
-    if (lane === 'ea') {
-      mark(null)
-      mode('wave')
-      return speak(
-        [{ text: EA_ASK }],
-        [
-          ...EA_CHOICES.map((c) => ({
-            label: c.label,
-            run: () =>
-              toCard(c.card, [...(c.then ? [{ label: 'See the matching sample', run: () => toCard(c.then, [book]) }] : []), book]),
-          })),
-          { label: 'Something else', run: () => general() },
-        ],
-        HONEST,
-      )
-    }
-    if (lane === 'notion') {
-      mark(null)
-      mode('wave')
-      return speak(
-        [{ text: NOTION_ASK }],
-        [
-          ...NOTION_CHOICES.map((c) => ({
-            label: c.label,
-            run: () =>
-              toCard(c.card, [
-                { label: 'Open the live system', run: () => document.querySelector<HTMLElement>('.syscard[data-helped]')?.click() },
-                book,
-              ]),
-          })),
-          { label: 'Something else', run: () => general() },
-        ],
-        HONEST,
-      )
-    }
-    if (lane === 'auto') {
-      mark(null)
-      mode('wave')
-      return speak(
-        [{ text: AUTO_ASK }],
-        [
-          ...AUTO_CHOICES.map((c) => ({
-            label: c.label,
-            run: () => toCard(c.card, [{ label: 'See how it breaks', run: () => toPart(c.page, c.part) }, book]),
-          })),
-          { label: 'Something else', run: () => general() },
-        ],
-        HONEST,
-      )
-    }
-    general()
-  }
-  const general = () => {
+  const ask = (text: string, btns: Btn[]) => {
     mark(null)
     mode('wave')
-    speak(
-      [{ text: 'Hi! I’m Francis’s helper. What are you looking for?' }],
+    speak([{ text }], btns, HONEST)
+    clearTimeout(wait.current)
+    asking.current = true
+  }
+  const point: Btn = {
+    label: POINT,
+    run: () => {
+      rest.current = [...mouse.current]
+      mode('rest')
+      speak([{ text: `Sure! ${phone ? 'Tap any card' : 'Point at anything'}, and I’ll tell you what it is and what Francis did.` }], [
+        { label: 'Ask me again', run: () => askRef.current() },
+      ])
+    },
+  }
+  const other: Btn = { label: 'Something else', run: () => general() }
+
+  /** A case study or its runbook: what this project is, then the part that shows how it breaks. */
+  const introduce = () => {
+    if (!project) return
+    const t = about(project.title)
+    if (!t) return
+    mark(null)
+    mode('wave')
+    const back: Btn = { label: 'Back to all projects', run: () => navigate(`/projects${project.lane === 'ea' ? '' : `?lane=${project.lane}`}`) }
+    if (project.guide)
+      return speak([{ text: 'This is the guide to run it, step by step.' }], [{ label: 'Back to the case study', run: () => navigate(project.url) }, back, book], t.tag)
+    const breaks: Btn = {
+      label: 'See how it breaks',
+      run: () => {
+        const el = document.querySelector('#cs-breaks, #cs-broke, #cs-found') ?? document.getElementById('cs-why')
+        if (!el) return
+        rest.current = [...mouse.current]
+        el.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' })
+        const hit = explain(el)
+        if (hit) tell(hit.el, hit.lines)
+      },
+    }
+    speak(t.lines, [breaks, back, book], t.tag, t.light)
+  }
+
+  askRef.current = () => {
+    if (project) return introduce()
+    if (lane === 'ea')
+      return ask(EA_ASK, [
+        ...EA_CHOICES.map((c) => ({
+          label: c.label,
+          run: () => toCard(c.card, [...(c.then ? [{ label: 'See the matching sample', run: () => toCard(c.then, [book]) }] : []), book]),
+        })),
+        other,
+        point,
+      ])
+    if (lane === 'notion')
+      return ask(NOTION_ASK, [
+        ...NOTION_CHOICES.map((c) => ({
+          label: c.label,
+          run: () =>
+            toCard(c.card, [
+              { label: 'Open the live system', run: () => document.querySelector<HTMLElement>('.syscard[data-helped]')?.click() },
+              book,
+            ]),
+        })),
+        other,
+        point,
+      ])
+    if (lane === 'auto')
+      return ask(AUTO_ASK, [
+        ...AUTO_CHOICES.map((c) => ({
+          label: c.label,
+          run: () => toCard(c.card, [{ label: 'See how it breaks', run: () => toPart(c.page, c.part) }, book]),
+        })),
+        other,
+        point,
+      ])
+    general()
+  }
+
+  const general = () =>
+    ask(
+      'Hi! I’m Francis’s helper. What are you looking for?',
       CHOICES.map((c) => ({
         label: c.label,
         run: () => {
-          if (!c.to) {
-            mode('rest')
-            const how = phone ? 'Tap any card' : 'Point at anything'
-            return speak([{ text: `Sure! ${how}, and I’ll tell you what it is and what Francis did.` }], [{ label: 'Ask me again', run: () => askRef.current() }])
-          }
+          if (!c.to) return point.run()
           rest.current = [...mouse.current]
           skipPage.current = !!c.find && pathname !== c.to.split('?')[0]
           navigate(c.to)
@@ -327,9 +389,7 @@ export default function HelperBot() {
           }, 100)
         },
       })),
-      HONEST,
     )
-  }
 
   const turn = (v: boolean) => {
     setOn(v)
@@ -372,10 +432,19 @@ export default function HelperBot() {
       skipPage.current = false
       return
     }
-    if (on && page) speak([{ text: page }], [{ label: 'Ask me again', run: () => askRef.current() }])
+    if (!on) return
+    if (project) return introduce()
+    if (PAGES[pathname]) speak([{ text: PAGES[pathname] }], [{ label: 'Ask me again', run: () => askRef.current() }])
     // Only a change of page counts here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
+
+  // Another lane while his question is up: ask that lane's question.
+  useEffect(() => {
+    if (on && asking.current) askRef.current()
+    // Only a change of lane counts here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lane])
 
   // His eyes follow the pointer.
   useEffect(() => {
@@ -395,13 +464,14 @@ export default function HelperBot() {
 
   // Help mode: what is under the pointer, the keyboard or the finger?
   useEffect(() => {
-    if (!on || !page) return
+    if (!on || !here) return
     const inside = (n: EventTarget | null) => n instanceof Node && root.current?.contains(n)
     const over = (e: Event) => {
       if (!(e.target instanceof Element) || inside(e.target)) {
         guided.current = false
         return clearTimeout(wait.current)
       }
+      if (asking.current || e.target.closest('dialog')) return
       if (e instanceof PointerEvent && (e.pointerType !== 'mouse' || rest.current)) return
       const from = e.target
       clearTimeout(wait.current)
@@ -414,7 +484,15 @@ export default function HelperBot() {
     let finger = false
     const down = (e: PointerEvent) => (finger = e.pointerType !== 'mouse')
     const click = (e: MouseEvent) => {
-      if (!finger || !(e.target instanceof Element) || inside(e.target)) return
+      if (!(e.target instanceof Element) || inside(e.target) || e.target.closest('dialog')) return
+      if (!finger) {
+        // A mouse click opens the card, so he talks about that card, also beside its picture.
+        const card = e.target.closest('.syscard')
+        const hit = card && explain(card)
+        clearTimeout(wait.current)
+        if (hit) tell(hit.el, hit.lines, hit.tag, [], hit.light)
+        return
+      }
       const hit = explain(e.target)
       if (!hit || hit.el === target.current) return
       if (hit.el.matches('.syscard')) {
@@ -440,14 +518,14 @@ export default function HelperBot() {
       document.documentElement.classList.remove('helping')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [on, page, tell])
+  }, [on, here, tell])
 
   useEffect(() => () => clearInterval(seek.current), [])
 
-  if (!page) return null
+  if (!here) return null
   let left = shown
   return (
-    <div className={`helper${on ? ' is-on' : ''}${hid ? ' is-hid' : ''}${small ? ' is-small' : ''}${above ? ' is-above' : ''}${across ? ' is-across' : ''}`} style={across ? { left: across.left } : undefined} ref={root} data-lenis-prevent>
+    <div className={`helper${on ? ' is-on' : ''}${hid ? ' is-hid' : ''}${small ? ' is-small' : ''}${above ? ' is-above' : ''}${across ? ' is-across' : ''}${room ? ' is-room' : ''}${popup ? ' is-beside' : ''}`} style={across ? { left: across.left } : undefined} ref={root} data-lenis-prevent>
       {on && !hid && (
         <div className="helper__say" style={across ? { width: across.width } : undefined}>
           <div aria-hidden="true">
@@ -496,8 +574,8 @@ export default function HelperBot() {
                 {on ? 'Help is on' : 'Need help?'}
               </button>
               {(on || !small) && (
-                <button type="button" className="helper__hide" onClick={() => hide(true)}>
-                  Hide
+                <button type="button" className="helper__hide" aria-label="Hide the helper" onClick={() => hide(true)}>
+                  {on ? 'Hide' : '×'}
                 </button>
               )}
             </>
