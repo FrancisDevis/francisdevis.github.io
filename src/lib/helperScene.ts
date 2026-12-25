@@ -123,7 +123,7 @@ export function makeHelper(canvas: HTMLCanvasElement) {
     if (lamp.visible) { gear.rotation.z = -t * 0.9; const [c, e] = HUE[st.light]; bulbM.color.setHex(c); bulbM.emissive.setHex(e); bulbM.emissiveIntensity = st.light === 1 ? 0.75 + Math.sin(t * 6) * 0.45 : 0.8 }
     r.render(s, cam)
   }
-  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (w) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() } }
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (w) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); r.render(s, cam) } } // a new size wipes the picture: draw it again at once, or he blinks out while he grows
   const dispose = () => { s.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.() }); s.environment?.dispose(); r.dispose(); r.forceContextLoss() }
   return { st, size, dispose, outfit, still: () => pose(1, 1), frame: (ms) => { const t = ms / 1000, d = Math.max(0, Math.min(0.1, t - last)); last = t; pose(t, 1 - Math.exp(-d * 7)) } }
 }

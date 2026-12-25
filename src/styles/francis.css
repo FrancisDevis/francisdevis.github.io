@@ -841,12 +841,13 @@ button.cgrid__book { border: 0; font-family: inherit; cursor: pointer; }
 .helper[popover] { inset: auto 12px 10px auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
 .is-beside .helper__btns { display: none; }
 .is-beside .helper__ctl { visibility: hidden; }
-.helper-room dialog[open] { margin-right: 250px; margin-left: auto; max-width: calc(100vw - 290px); }
-/* Home, Testimonials and About never scroll, so a narrower page would push their text into each other.
-   There the whole page gets a little smaller instead. The other pages scroll and just reflow. */
+/* --hz is how much the page is shrunk (below); a popup inside it shrinks too, so its margin is divided back. */
+.helper-room dialog[open] { margin-right: calc(250px / var(--hz, 1)); margin-left: auto; max-width: calc((100vw - 290px) / var(--hz, 1)); }
+/* Pages that fill the screen exactly (Home, Projects, Services, Testimonials, About) would push their text into
+   each other when narrower. They get a little smaller as a whole instead. Case studies scroll and just reflow. */
 @media (min-width: 1340px) and (max-width: 1659px) {
-  .helper-room .shell__panel[data-fixed='true'] > * { zoom: 0.8; }
+  .helper-room .shell__panel[data-fixed='true'] > * { zoom: 0.8; --hz: 0.8; }
 }
 @media (min-width: 1660px) and (max-width: 1799px) {
-  .helper-room .shell__panel[data-fixed='true'] > * { zoom: 0.88; }
+  .helper-room .shell__panel[data-fixed='true'] > * { zoom: 0.88; --hz: 0.88; }
 }
