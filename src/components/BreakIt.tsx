@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight } from '@/components/slab'
-import { BOOKING_URL } from '@/data/profile'
+import { ArrowRight } from '@/components/slab'
+import { BOOKING_PATH } from '@/data/profile'
 import { useIsPhone } from '@/hooks/useMediaQuery'
 
 /**
@@ -239,10 +239,10 @@ export default function BreakIt() {
               Tell me what broke
               <ArrowRight size={13} weight="bold" aria-hidden="true" />
             </Link>
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+            <Link to={BOOKING_PATH}>
               Book a 30-min call
-              <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
-            </a>
+              <ArrowRight size={13} weight="bold" aria-hidden="true" />
+            </Link>
           </p>
         </div>
       </div>

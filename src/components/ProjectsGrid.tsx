@@ -7,6 +7,7 @@ import type { Funnel } from '@/data/funnels'
 import { useIsPhone } from '@/hooks/useMediaQuery'
 import AutoFlow from './AutoFlow'
 import BreakIt from './BreakIt'
+import QuietLeadCost from './QuietLeadCost'
 import FindTheFault from './FindTheFault'
 import MorningInbox from './MorningInbox'
 import NotionSketch from './NotionSketch'
@@ -304,6 +305,7 @@ export default function ProjectsGrid() {
         <h2 className="lane__title" id="lane-auto">AI automation</h2>
         <LaneJump to="auto-builds">See all {automation.length} builds</LaneJump>
         <BreakIt />
+        <QuietLeadCost />
         <ul className="nproof__tiles autoproof" role="list">
           {AUTO_PROOF.map((t) => (
             <li key={t.label} className="nproof__tile">

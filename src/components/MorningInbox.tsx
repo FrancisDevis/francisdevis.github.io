@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight } from '@/components/slab'
-import { BOOKING_URL } from '@/data/profile'
+import { ArrowRight } from '@/components/slab'
+import { BOOKING_PATH } from '@/data/profile'
 import { useIsPhone } from '@/hooks/useMediaQuery'
 
 /**
@@ -100,9 +100,37 @@ const MAILS: Mail[] = [
 /** At build time (scripts/prerender.tsx) every answer is written out, for readers without JavaScript. */
 const ALL = typeof window === 'undefined'
 
+/** The end of day report, in the three parts he used for the real founder: done, in progress, flagged. Same nine emails. */
+const REPORT: { id: Pile; name: string; lines: string[] }[] = [
+  {
+    id: 'you',
+    name: 'Flagged for you',
+    lines: [
+      'Alder Supplies: payment still on hold. The new bank details are beside the old ones. How do you want to confirm them?',
+      'Your investor: yes or no to the intro. Two free slots are ready.',
+      'Design software: the page to update your card is open.',
+    ],
+  },
+  {
+    id: 'yes',
+    name: 'In progress',
+    lines: ['Priya: two other times sent after your yes. Waiting for her pick.', 'Moss Print: asked if invoice 118 was sent twice. No answer yet.'],
+  },
+  {
+    id: 'done',
+    name: 'Done',
+    lines: [
+      'New hire has the onboarding checklist, sent after your yes.',
+      'Tuesday 2 PM is on your calendar, with a buffer after it.',
+      'Friday’s photos are in the team folder. Newsletter is in Read Later.',
+    ],
+  },
+]
+
 export default function MorningInbox() {
   const phone = useIsPhone()
   const [sorted, setSorted] = useState(ALL)
+  const [report, setReport] = useState(false)
   const [pick, setPick] = useState('bank')
   const stage = useRef<HTMLDivElement>(null)
   const touched = useRef(false)
@@ -134,6 +162,7 @@ export default function MorningInbox() {
 
   const show = (v: boolean) => {
     touched.current = true
+    setReport(false)
     setSorted(v)
   }
   const detail = (m: Mail) => (
@@ -167,16 +196,44 @@ export default function MorningInbox() {
         would do with it, and where I stop.
       </p>
       <div className="brk__pick morn__pick" role="group" aria-label="Before and after">
-        <button type="button" className="brk__btn" aria-pressed={!sorted} onClick={() => show(false)}>
+        <button type="button" className="brk__btn" aria-pressed={!sorted && !report} onClick={() => show(false)}>
           What you wake up to
         </button>
-        <button type="button" className="brk__btn" aria-pressed={sorted} onClick={() => show(true)}>
+        <button type="button" className="brk__btn" aria-pressed={sorted && !report} onClick={() => show(true)}>
           After I’ve been through it
+        </button>
+        <button
+          type="button"
+          className="brk__btn"
+          aria-pressed={report}
+          onClick={() => {
+            touched.current = true
+            setReport(true)
+          }}
+        >
+          What you get at 5 PM
         </button>
       </div>
 
-      <div className={`morn__stage${sorted ? ' is-sorted' : ''}`} ref={stage}>
-        {sorted ? (
+      <div className={`morn__stage${sorted && !report ? ' is-sorted' : ''}`} ref={stage}>
+        {(report || ALL) && (
+          <div className="morn__report">
+            <p className="morn__report-head">
+              <strong>End of day report</strong> One message. Three things need you.
+            </p>
+            {REPORT.map((r) => (
+              <section key={r.id} className={`morn__part morn__pile--${r.id}`}>
+                <h4>{r.name}</h4>
+                <ul role="list">
+                  {r.lines.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+        {report ? null : sorted ? (
           <>
           {PILES.map((p) => (
             <section key={p.id} className={`morn__pile morn__pile--${p.id}`} aria-label={p.name}>
@@ -210,10 +267,10 @@ export default function MorningInbox() {
           Tell me what fills your morning
           <ArrowRight size={13} weight="bold" aria-hidden="true" />
         </Link>
-        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+        <Link to={BOOKING_PATH}>
           Book a 30-min call
-          <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
-        </a>
+          <ArrowRight size={13} weight="bold" aria-hidden="true" />
+        </Link>
       </p>
       <p className="brk__note">
         A made-up founder and made-up emails. The rules are the ones I work by: nothing deleted, no reply sent without a yes, no

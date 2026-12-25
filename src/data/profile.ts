@@ -74,6 +74,9 @@ export const profile: Profile = {
 /** Booking link for the Get in touch button and the Contact page. */
 export const BOOKING_URL = 'https://calendly.com/francisrowennd/30min'
 
+/** The same calendar inside the Contact page (25 Dec 2026), so a visitor books without leaving the site. */
+export const BOOKING_PATH = '/contact?book=1'
+
 /** The three lane buttons under the Home headline. Each opens Projects on its lane. */
 export const LANE_LINKS = [
   { label: 'Hire an assistant', to: '/projects?lane=ea' },

@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight } from '@/components/slab'
-import { BOOKING_URL } from '@/data/profile'
+import { ArrowRight } from '@/components/slab'
+import { BOOKING_PATH } from '@/data/profile'
 import { useIsPhone } from '@/hooks/useMediaQuery'
 
 /**
@@ -227,10 +227,10 @@ export default function FindTheFault() {
             </button>
           )}
           {all && (
-            <a className="fault__book" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+            <Link className="fault__book" to={BOOKING_PATH}>
               Want this check on yours? Book a call
-              <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
-            </a>
+              <ArrowRight size={13} weight="bold" aria-hidden="true" />
+            </Link>
           )}
         </div>
       </div>

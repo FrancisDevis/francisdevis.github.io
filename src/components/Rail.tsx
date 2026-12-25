@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { SealCheck, CalendarBlank } from '@/components/slab'
 import ThemeGlyph from './ThemeGlyph'
 import {
@@ -11,7 +11,7 @@ import {
   MessageIcon,
 } from './RailIcons'
 import { getTheme, toggleTheme, type Theme } from '@/lib/theme'
-import { profile, BOOKING_URL } from '@/data/profile'
+import { profile, BOOKING_PATH } from '@/data/profile'
 
 /**
  * The profile rail: the fixed left column of the shell. It carries identity,
@@ -107,10 +107,10 @@ export default function Rail() {
         </nav>
 
         {/* 22 Dec 2026: on every laptop page, so a buyer never has to go looking for it. */}
-        <a className="rail__book" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+        <Link className="rail__book" to={BOOKING_PATH}>
           <CalendarBlank size={17} weight="bold" aria-hidden="true" />
           Book a 30-min call
-        </a>
+        </Link>
 
         <p className="rail__copy">
           &copy; {new Date().getFullYear()}

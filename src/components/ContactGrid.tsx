@@ -32,6 +32,8 @@ const FLIGHT_MS = 650
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 
+const CALENDAR = `${BOOKING_URL}?embed_domain=francisdevis.github.io&embed_type=Inline&hide_event_type_details=1&hide_gdpr_banner=1`
+
 /** /contact?about=automation (or notion, inbox): the link under each lane's test opens the form on the same question. */
 const TOPICS: Record<string, { title: string; lede: string; label: string; hint: string }> = {
   automation: {
@@ -55,7 +57,18 @@ const TOPICS: Record<string, { title: string; lede: string; label: string; hint:
 }
 
 export default function ContactGrid() {
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
+  /** /contact?book=1 opens on the calendar. The address holds the choice, so the link can be shared. */
+  const booking = params.has('book')
+  const choose = (book: boolean) =>
+    setParams(
+      (p) => {
+        if (book) p.set('book', '1')
+        else p.delete('book')
+        return p
+      },
+      { replace: true, preventScrollReset: true },
+    )
   const topic = TOPICS[params.get('about') ?? '']
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   // Bumped on every failed submit so the shake replays even if the same
@@ -90,10 +103,12 @@ export default function ContactGrid() {
       <header className="pgrid__head">
         <span className="pgrid__eyebrow">FAQs / Contact</span>
         <h1 className="pgrid__title" id="contact-title">
-          {topic?.title ?? 'Tell me what is slowing your week down.'}
+          {booking ? 'Pick a time that suits you.' : (topic?.title ?? 'Tell me what is slowing your week down.')}
         </h1>
         <p className="pgrid__lede">
-          {topic?.lede ?? 'Write a few lines about your business and the tool you are stuck in, or book a 30-minute call straight away.'}
+          {booking
+            ? '30 minutes, by video call. The calendar shows your own time zone.'
+            : (topic?.lede ?? 'Write a few lines about your business and the tool you are stuck in, or book a 30-minute call straight away.')}
         </p>
       </header>
 
@@ -134,10 +149,10 @@ export default function ContactGrid() {
           </ul>
 
           <div className="cgrid__direct">
-            <a className="cgrid__book" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+            <button type="button" className="cgrid__book" onClick={() => choose(true)}>
               <CalendarBlank size={16} weight="fill" aria-hidden="true" />
               <span>Book a 30-min call</span>
-            </a>
+            </button>
             <a className="cgrid__mail" href={`mailto:${profile.email}`}>
               <EnvelopeSimple size={16} weight="fill" aria-hidden="true" />
               <span>{profile.email}</span>
@@ -155,8 +170,27 @@ export default function ContactGrid() {
         </aside>
 
         {/* Right: the form. */}
-        <div className="cgrid__panel">
-          {status.kind === 'sent' ? (
+        <div className="cgrid__panel cgrid__panel--tabs">
+          <div className="cgrid__modes" role="group" aria-label="How would you like to start?">
+            <button type="button" aria-pressed={!booking} onClick={() => choose(false)}>
+              Write to me
+            </button>
+            <button type="button" aria-pressed={booking} onClick={() => choose(true)}>
+              Pick a time
+            </button>
+          </div>
+          {booking ? (
+            // Calendly loads only when the visitor asks for the calendar.
+            <div className="cgrid__cal">
+              <iframe src={CALENDAR} title="Pick a time for a 30-minute call with Francis" />
+              <p>
+                Calendar not showing?{' '}
+                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                  Open it in a new tab
+                </a>
+              </p>
+            </div>
+          ) : status.kind === 'sent' ? (
             <div className="cgrid__done" role="status">
               <span className="cgrid__done-mark" aria-hidden="true">
                 <CheckCircle size={30} weight="fill" />
