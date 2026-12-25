@@ -13,9 +13,6 @@ export const CARDS: Record<string, [does: string, did: string]> = {
   'Found what may have stalled a payment since May': ['Shows why a project payment may have been stuck.', 'Found a request in an old mailbox that was written but never sent.'],
   'Flagged an invoice that did not match the trip': ['Checks an invoice against the trip before anything is merged.', 'Claude flagged it first. Francis asked the founder before merging.'],
   'Every commitment on one calendar, in layers': ['Puts every commitment in one view, grouped by colour.', 'Rebuilt it from the founder’s written brief, with rest and buffers blocked.'],
-  'End of day, every day, filed by month': ['Tells the founder what is done, in progress and waiting for her.', 'Wrote the report at the end of the day and filed it by month.'],
-  'Thirteen folders, one place to look': ['Made so a new hire can find files without asking.', 'Named each folder for what someone goes looking for.'],
-  'Hiring support, job post to shortlist': ['Takes a hire from job post to shortlist.', 'Had AI draft the job post, then made the shortlist and the interview questions.'],
   'Six tools priced before anything was bought': ['Compares normal and nonprofit prices before any money is spent.', 'Priced six tools and confirmed a 25% discount with 1Password.'],
   'One CSV import, a board per owner': ['Shows each person their own tasks, from one shared list.', 'Used Claude to prepare the list, imported it once, then made a board for each owner.'],
   'First email campaign: 193 sent, 97.9% delivered, 28.6% opened': ['Shows how a first email campaign really did.', 'Sent it and read the report: 193 recipients, 97.9% delivered, 28.6% opened.'],
@@ -160,7 +157,7 @@ export const EA_ASK = 'What is eating your week?'
 export const EA_CHOICES: { label: string; card: string; then: string }[] = [
   { label: 'My inbox', card: 'About 6,000 emails, sorted by hand in four days', then: '' },
   { label: 'My calendar', card: 'Every commitment on one calendar, in layers', then: "A founder's week that checks itself" },
-  { label: 'Follow-ups', card: 'End of day, every day, filed by month', then: 'Meeting to Action Tracker' },
+  { label: 'Follow-ups', card: 'Meeting to Action Tracker', then: '' },
 ]
 
 /**

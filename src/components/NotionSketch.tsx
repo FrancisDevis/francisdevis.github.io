@@ -117,7 +117,7 @@ export default function NotionSketch() {
     <figure className="nsketch" aria-hidden="false">
       <Sketch cards={W_CARDS} links={W_LINKS} vb="0 0 940 232" id="w" />
       <Sketch cards={T_CARDS} links={T_LINKS} vb="0 0 362 366" id="t" />
-      <figcaption className="nsketch__cap">Every database linked to the next, so a record traces back to where it came from.</figcaption>
+      <figcaption className="nsketch__cap">Linked databases, not loose lists.</figcaption>
     </figure>
   )
 }

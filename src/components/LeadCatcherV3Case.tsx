@@ -48,7 +48,7 @@ const STEPS = [
   { t: 'Duplicate check.', d: 'If the email is already in my lead list, the run stops.' },
   {
     t: 'AI sorting.',
-    d: 'Gemini reads the message and picks one label: Hot, Warm, Not a fit, Spam, or Needs you. It follows rules I wrote, and when it is unsure it must choose “Needs you”. It never guesses.',
+    d: 'Gemini reads the message and picks one label: Hot, Warm, Not a fit, Spam, or Needs you. It follows rules I wrote, and when it is unsure it is told to choose “Needs you”. It can still be wrong, so read each message before you reply, and check the Spam and Not a fit rows too: those get no draft.',
   },
   { t: 'Label check.', d: 'A second step checks that the answer is exactly one of those five words. Anything else is rejected.' },
   { t: 'Save.', d: 'The lead becomes one row in a Google Sheet, with its label in colour.' },
@@ -63,7 +63,7 @@ const WHY = [
     t: 'The AI follows written rules, not a feeling.',
     d: '“Hot” means a clear need plus a deadline, a budget, or a request to talk. A client changes the rules to fit their business without touching the workflow.',
   },
-  { t: 'When unsure, a human decides.', d: 'Unclear or mixed messages go to “Needs you”. The AI is not allowed to guess.' },
+  { t: 'When unsure, a human decides.', d: 'The rules send unclear or mixed messages to “Needs you”, and a person reads those first.' },
   {
     t: 'The AI step can fail without losing a lead.',
     d: 'If Gemini is busy, it tries again up to 3 times. If it still fails, the lead takes a second road: it is saved with “Needs you” and I get an email with the lead’s name, email and message.',

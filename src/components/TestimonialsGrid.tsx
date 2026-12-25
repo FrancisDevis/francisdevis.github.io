@@ -70,7 +70,7 @@ const CLIENTS: Client[] = [
     name: 'Australian consultancy',
     role: 'Notion operations, via VA Masters · Jun to Aug 2026',
     daily:
-      'Built four client workspaces end to end and audited three more. Made 18 policies with Notion AI, then localised and checked them. Audited 81 pages before handover. Delivered five days early.',
+      'Built four client workspaces end to end and audited three more. Made 18 policies with Notion AI, then localised and checked them. Audited 81 pages before handover. Delivered the master template five days early.',
     work: ['Notion', 'SOPs', 'Audits'],
     Icon: Buildings,
   },

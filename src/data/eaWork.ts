@@ -70,37 +70,6 @@ export const eaWork: EaWork[] = [
       'Rest blocked overnight, buffers and recaps around meetings. Left: the founder’s written brief. Right: the calendar I built from it, private titles removed. The full system version is in the sample builds below.',
   },
   {
-    id: '04',
-    // 8 Oct 2026: the founder's request for a waiting-on-her list first, then the June folder
-    // (unblurred; organisation and founder name boxed). Earlier versions kept: 04.jpg, 04b.jpg, 04c.jpg (caption said "Still open"; changed 8 Oct to match the previews).
-    image: '/ea/04e.jpg',
-    thumb: '/ea/thumb-04b.jpg',
-    kind: 'Daily reporting',
-    title: 'End of day, every day, filed by month',
-    caption: 'The same three parts every time: done, in progress, and flagged for her attention.',
-  },
-  {
-    id: '03',
-    // 8 Oct 2026: the 13 folders, then inside SOPs & Processes. Old image kept: 03.jpg.
-    image: '/ea/03b.jpg',
-    thumb: '/ea/thumb-03b.jpg',
-    kind: 'Filing',
-    title: 'Thirteen folders, one place to look',
-    caption: 'Named for what someone goes looking for, so a new hire can find a file without asking.',
-  },
-  {
-    id: '10',
-    // 8 Oct 2026: previews unblurred, candidate names, organisation and founder name boxed. Old images kept: 10.jpg, 10b.jpg.
-    // 25 Dec 2026 (EA chat): AI drafted the post from the founder's brief; whether anyone was hired is not known. The painted
-    // line "shortlisted a hire, end to end" came off (10c.jpg). Never say someone was hired.
-    image: '/ea/10c.jpg',
-    thumb: '/ea/thumb-10b.jpg',
-    kind: 'Hiring support',
-    title: 'Hiring support, job post to shortlist',
-    caption:
-      'Job post drafted with AI, applicants summarised into a shortlist with my recommendation, and interview questions for each one. Candidate names redacted.',
-  },
-  {
     // REAL client work. Image rebuilt 7 Oct 2026 as a summary of his original sheet:
     // same six tools, prices and discounts, nothing added. Original screenshot: 11.jpg.
     id: '11',

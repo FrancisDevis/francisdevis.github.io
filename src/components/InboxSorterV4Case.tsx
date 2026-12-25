@@ -86,6 +86,8 @@ const PROOF = [
 
 const LIMITS = [
   'Sample build, tested on emails I sent to a test address. Not running for a client.',
+  'It runs in n8n on my own computer, so it works only while that computer and n8n are on.',
+  'Only the phone alert has a backup. If an earlier step fails (Gmail, the AI, the label or the log), the run stops and no message is sent. The follow-up keeper has a separate alarm for that. This one does not have it yet.',
   'Attachments are not read. An email that only says “see attached” is judged on those words, so it usually lands in Needs you.',
   'The deadline is copied as text (“Friday 5 PM”), not turned into a calendar date.',
   'For a real client: their own labels, and Gemini’s paid tier or their own key (the free tier may use data to improve Google’s products).',

@@ -101,7 +101,7 @@ const NOTION_PROOF = [
   { n: '3', label: 'More audited' },
   { n: '18', label: 'Policies made with Notion AI, localised and checked by me' },
   { n: '81', label: 'Pages audited before handover' },
-  { n: '5', label: 'Days early' },
+  { n: '5', label: 'Days early on the master template' },
 ]
 
 /** Automation lane. v2 to v5 case studies; the n8n count is the 10 Dec 2026 GitHub check (Lane_Automation). */

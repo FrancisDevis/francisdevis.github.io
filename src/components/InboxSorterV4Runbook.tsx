@@ -46,6 +46,7 @@ const ROAD: [string, string][] = [
 const DAILY = [
   'Open the Error log tab once a day. A row with status Open means an alert did not reach you. Read that email, then set the row to Fixed.',
   'Make sure notifications for the Telegram app are switched on. A message nobody sees is a silent failure too.',
+  'Open n8n, then Executions, and look for red runs. If a step before the phone alert fails, nothing is written to the Error log and no message is sent.',
 ]
 
 const TEST = [
