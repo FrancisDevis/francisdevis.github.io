@@ -86,17 +86,19 @@ export const eaWork: EaWork[] = [
     thumb: '/ea/thumb-03b.jpg',
     kind: 'Filing',
     title: 'Thirteen folders, one place to look',
-    caption: 'Named for what someone goes looking for, so a new hire finds any file without asking.',
+    caption: 'Named for what someone goes looking for, so a new hire can find a file without asking.',
   },
   {
     id: '10',
-    // 8 Oct 2026: previews unblurred, candidate names, organisation and founder name boxed. Old image kept: 10.jpg.
-    image: '/ea/10b.jpg',
+    // 8 Oct 2026: previews unblurred, candidate names, organisation and founder name boxed. Old images kept: 10.jpg, 10b.jpg.
+    // 25 Dec 2026 (EA chat): AI drafted the post from the founder's brief; whether anyone was hired is not known. The painted
+    // line "shortlisted a hire, end to end" came off (10c.jpg). Never say someone was hired.
+    image: '/ea/10c.jpg',
     thumb: '/ea/thumb-10b.jpg',
     kind: 'Hiring support',
     title: 'Hiring support, job post to shortlist',
     caption:
-      'Job post written, candidates researched, interview questions for each one, and a shortlist with my recommendation. Candidate names redacted.',
+      'Job post drafted with AI, applicants summarised into a shortlist with my recommendation, and interview questions for each one. Candidate names redacted.',
   },
   {
     // REAL client work. Image rebuilt 7 Oct 2026 as a summary of his original sheet:
@@ -123,7 +125,7 @@ export const eaWork: EaWork[] = [
     thumb: '/ea/thumb-12.jpg',
     kind: 'Email campaign',
     title: 'First email campaign: 193 sent, 97.9% delivered, 28.6% opened',
-    caption: 'Built, sent, and the report read back after five days. Campaign name and audience redacted.',
+    caption: 'Sent, and the report read back after five days. Campaign name and audience redacted.',
   },
   {
     // SAMPLE BUILD, not client work (7 Oct 2026). Copy is his, word for word.

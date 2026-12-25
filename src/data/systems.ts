@@ -45,7 +45,7 @@ export const systems: NotionSystem[] = [
     image: '/systems/16b.jpg',
     kind: 'Sample build · Follow-up Keeper',
     title: 'The run stopped. One second later, the alarm started.',
-    catches: 'Every morning it finds the leads nobody followed up, drafts each message in Gmail, and tells me on my phone. If it stops, it tells me that too.',
+    catches: 'On a daily schedule it finds the leads due a follow-up, drafts each message in Gmail, and tells me on my phone. If a run stops partway, a separate alarm tells me.',
     // On-site case study page and its runbook (11 Dec 2026). Text from the Automation chat's draft.
     url: '/projects/follow-up-keeper-v5',
     tint: '#9A5B1E',
@@ -57,7 +57,7 @@ export const systems: NotionSystem[] = [
     image: '/systems/15.jpg',
     kind: 'Sample build · AI Inbox Sorter',
     title: 'n8n said Succeeded. The phone alert had failed.',
-    catches: 'Gemini sorts every email, labels it in Gmail, logs it once, and pings my phone only when a human is needed.',
+    catches: 'Gemini sorts each email sent to a test inbox, labels it in Gmail, logs it once, and pings my phone for the ones marked “Needs you”.',
     // On-site case study page and its runbook (28 Nov 2026). Text from the Automation chat's draft.
     url: '/projects/inbox-sorter-v4',
     tint: '#3B4F8C',
@@ -138,7 +138,7 @@ export const systems: NotionSystem[] = [
     image: '/systems/02.jpg',
     kind: 'Team tasks',
     title: 'One database underneath, a separate view for every owner',
-    catches: 'Each person sees their own late and blocked work. The old Today view had shown none of it.',
+    catches: 'Each person sees their own tasks, most overdue first. The old Today view had shown none of the late or blocked work.',
     url: SITE + '3d89a4e52ba3805c8874d1d8d1268be1',
     tint: '#7C5CBF',
   },

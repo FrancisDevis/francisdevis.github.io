@@ -47,7 +47,7 @@ const PAGES = [
     tabTitle: 'AI Inbox Sorter (sample) · Francis Rowenn Devis',
     title: 'AI Inbox Sorter (Sample build)',
     description:
-      'Gemini sorts every email, labels it in Gmail, logs it once, and pings my phone only when a human is needed.',
+      'Gemini sorts each email sent to a test inbox, labels it in Gmail, logs it once, and pings my phone for the ones marked “Needs you”.',
     image: '/og/inbox-sorter-v4.jpg',
     imageAlt: 'The n8n workflow for the inbox sorter: AI sorting with Gemini, the Gmail label and log, the Telegram alert and its failure road.',
   },
@@ -56,7 +56,7 @@ const PAGES = [
     tabTitle: 'Follow-up Keeper (sample) · Francis Rowenn Devis',
     title: 'Follow-up Keeper (Sample build)',
     description:
-      'Every morning it finds the leads nobody followed up, drafts each message in Gmail, and tells me on my phone. If it stops, it tells me that too.',
+      'On a daily schedule it finds the leads due a follow-up, drafts each message in Gmail, and tells me on my phone. If a run stops partway, a separate alarm tells me.',
     image: '/og/follow-up-keeper-v5.jpg',
     imageAlt: 'Four follow-up drafts waiting in Gmail at 10:01 AM, one per lead that was due.',
   },

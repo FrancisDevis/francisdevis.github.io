@@ -117,7 +117,8 @@ export default function InboxSorterV4Case() {
           AI Inbox Sorter (Sample build)
         </h1>
         <p className="pgrid__lede">
-          Gemini sorts every email, labels it in Gmail, logs it once, and pings a phone only when a person is needed.
+          Gemini sorts each email sent to a test inbox, labels it in Gmail, logs it once, and pings a phone for the ones
+          marked “Needs you”.
         </p>
       </header>
 
