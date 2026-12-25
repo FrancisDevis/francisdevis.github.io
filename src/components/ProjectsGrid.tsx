@@ -8,6 +8,7 @@ import { useIsPhone } from '@/hooks/useMediaQuery'
 import AutoFlow from './AutoFlow'
 import BreakIt from './BreakIt'
 import QuietLeadCost from './QuietLeadCost'
+import StraightAnswers from '@/components/StraightAnswers'
 import FindTheFault from './FindTheFault'
 import MorningInbox from './MorningInbox'
 import NotionSketch from './NotionSketch'
@@ -325,6 +326,8 @@ export default function ProjectsGrid() {
         <AutoFlow />
         </div>
         )}
+
+        <StraightAnswers book />
 
         <button type="button" className="lanenext" onClick={() => pick(next.id)}>
           Next: {next.label}

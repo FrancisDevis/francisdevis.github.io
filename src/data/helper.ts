@@ -120,6 +120,7 @@ export const PLACES: [selector: string, say: Say][] = [
   ['.agrid__cap', 'What he does most, with the tools he uses for it.'],
   ['.agrid__cell', 'His certificate, his hours and his LinkedIn recommendations.'],
   ['.agrid__portrait', 'That is Francis. The real one.'],
+  ['.sans', 'Four things people wonder about before they book, answered plainly.'],
   // Case study pages
   ['.cs__sec', (el) => PARTS[el.id]],
 ]

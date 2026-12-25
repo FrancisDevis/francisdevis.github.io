@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowLeft, CalendarBlank } from '@/components/slab'
+import StraightAnswers from '@/components/StraightAnswers'
 import ZoomFigure from '@/components/ZoomFigure'
 import usePageTitle from '@/hooks/usePageTitle'
 import { BOOKING_URL } from '@/data/profile'
@@ -85,6 +86,11 @@ export default function FounderInboxCase() {
         <p className="pgrid__lede">
           I sorted a Sydney nonprofit founder’s Gmail by hand, agreed the rules with her first, and ran it from June 2026.
         </p>
+        {/* Below 1100 px there is no side bar, so the booking button sits on the first screen (26 Dec 2026). */}
+        <a className="cs__book cs__topbook" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+          <CalendarBlank size={16} weight="bold" aria-hidden="true" />
+          Book a 30-minute call
+        </a>
       </header>
 
       {/* data-lenis-prevent: this box scrolls by itself (same as Projects). */}
@@ -208,6 +214,8 @@ export default function FounderInboxCase() {
                 calendar was coloured the way she described, with her events placed through December 2026.
               </p>
             </section>
+
+            <StraightAnswers />
 
             <div className="cs__cta">
               <p>Is something important buried in your inbox?</p>
